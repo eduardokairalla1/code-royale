@@ -12,6 +12,7 @@ import type { PlayerResult } from '../game/game.types.js';
 import type { Player } from './room.types.js';
 import type { Room } from './room.types.js';
 import type { RoomStatus } from './room.types.js';
+import type { RoomVisibility } from './room.types.js';
 
 // --- CODE ---
 /**
@@ -41,6 +42,8 @@ interface StoredRoom {
   code: string;
   hostId: string;
   status: RoomStatus;
+  visibility?: RoomVisibility;
+  password?: string | null;
   // in join order, which picks the next host; visitorId missing on old ones
   players: (Omit<Player, 'visitorId'> & { visitorId?: string | null })[];
   round: StoredRound | null;
@@ -67,6 +70,8 @@ export function serializeRoom(room: Room): string {
     code: room.code,
     hostId: room.hostId,
     status: room.status,
+    visibility: room.visibility,
+    password: room.password,
     players: [...room.players.values()],
     round: round && {
       id: round.id,
@@ -123,6 +128,8 @@ export function parseRoom(json: string, findChallenge: ChallengeLookup): Room {
     code: stored.code,
     hostId: stored.hostId,
     status: stored.status,
+    visibility: stored.visibility ?? 'public',
+    password: stored.password ?? null,
     players: new Map(players.map((player) => [player.id, player])),
     round: round && challenge && {
       id: round.id ?? deriveId(`round:${id}:${round.startedAt}`),

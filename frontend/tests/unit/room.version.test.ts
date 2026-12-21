@@ -23,6 +23,8 @@ function room(code: string, version: number): Room {
     code,
     status: 'LOBBY',
     hostId: 'ana',
+    visibility: 'public',
+    hasPassword: false,
     players: [],
     round: null,
     difficulties: ['easy', 'medium', 'hard'],

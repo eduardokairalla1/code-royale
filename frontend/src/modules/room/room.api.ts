@@ -7,21 +7,30 @@ import { request } from '../../shared/http.ts';
 import { visitorId } from '../../shared/visitor.ts';
 import type { JoinResponse } from './room.types.ts';
 import type { Room } from './room.types.ts';
+import type { RoomVisibility } from './room.types.ts';
 
 // --- CODE ---
 /**
  * Create a room, with the caller as host.
  *
  * @param {string} name The host's name.
+ * @param {RoomVisibility} visibility Whether the room is public or private.
+ * @param {string | null} password The room password, when private.
  *
  * @returns {Promise<JoinResponse>} The room and the host's identity.
  *
  * @throws {ApiError} When the backend refuses or cannot be reached.
  */
-export function createRoom(name: string): Promise<JoinResponse> {
+export function createRoom(
+  name: string,
+  visibility: RoomVisibility = 'public',
+  password: string | null = null,
+): Promise<JoinResponse> {
   return request<JoinResponse>('POST', '/rooms', {
     name,
     visitorId: visitorId(),
+    visibility,
+    password,
   });
 }
 

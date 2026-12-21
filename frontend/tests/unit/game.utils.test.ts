@@ -17,6 +17,8 @@ const ROOM: Room = {
   code: 'ABCDE',
   status: 'PLAYING',
   hostId: 'ana',
+  visibility: 'public',
+  hasPassword: false,
   players: [{ id: 'ana', name: 'Ana', isHost: true, connected: true }],
   round: {
     challenge: {

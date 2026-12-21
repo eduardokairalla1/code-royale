@@ -9,6 +9,11 @@
 export type RoomStatus = 'LOBBY' | 'PLAYING' | 'FINISHED';
 
 /**
+ * Who may find and enter a room.
+ */
+export type RoomVisibility = 'public' | 'private';
+
+/**
  * A player of the room.
  */
 export interface Player {
@@ -78,6 +83,8 @@ export interface Round {
 export interface Room {
   code: string;
   status: RoomStatus;
+  visibility: RoomVisibility;
+  hasPassword: boolean;
   hostId: string;
   players: Player[];
   round: Round | null;

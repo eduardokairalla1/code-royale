@@ -23,6 +23,8 @@ const RESPONSE: JoinResponse = {
     code: 'X7K2P',
     status: 'LOBBY',
     hostId: 'p1',
+    visibility: 'public',
+    hasPassword: false,
     players: [],
     round: null,
     difficulties: ['easy', 'medium', 'hard'],

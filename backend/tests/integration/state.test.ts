@@ -84,6 +84,8 @@ function lobby(code: string): Room {
     code,
     hostId: host.id,
     status: 'LOBBY',
+    visibility: 'public',
+    password: null,
     players: new Map([[host.id, host]]),
     round: null,
     playedChallengeIds: [],

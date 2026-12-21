@@ -32,6 +32,8 @@ function roomWith(names: string[], hostId: string): Room {
     code: 'ABCDE',
     status: 'LOBBY',
     hostId,
+    visibility: 'public',
+    hasPassword: false,
     players,
     round: null,
     difficulties: ['easy', 'medium', 'hard'],

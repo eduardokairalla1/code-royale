@@ -29,6 +29,8 @@ function roomWith(players: Player[]): Room {
     code: 'ABCDE',
     hostId: players[0]?.id ?? '',
     status: 'LOBBY',
+    visibility: 'public',
+    password: null,
     players: new Map(players.map((player) => [player.id, player])),
     round: null,
     playedChallengeIds: [],

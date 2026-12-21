@@ -12,6 +12,7 @@ import { log } from '../../shared/logging/events.js';
 import type { Scheduler } from '../../shared/scheduler.js';
 import { CHALLENGE_DIFFICULTIES } from '../challenge/challenge.types.js';
 import { InvalidPlayerTokenError } from './room.errors.js';
+import { InvalidRoomPasswordError } from './room.errors.js';
 import { NotHostError } from './room.errors.js';
 import { RoomCodeGenerationError } from './room.errors.js';
 import { RoomFullError } from './room.errors.js';
@@ -26,6 +27,7 @@ import type { RoomChange } from './room.store.js';
 import type { RoomStore } from './room.store.js';
 import type { Player } from './room.types.js';
 import type { Room } from './room.types.js';
+import type { RoomVisibility } from './room.types.js';
 import { createPlayer } from './room.utils.js';
 import { hasConnectedPlayers } from './room.utils.js';
 import { normalizeRoomCode } from './room.utils.js';
@@ -52,6 +54,14 @@ type DeleteReason = 'empty' | 'expired';
 export interface JoinResult {
   room: Room;
   player: Player;
+}
+
+/**
+ * Settings for a new room.
+ */
+export interface CreateRoomOptions {
+  visibility?: RoomVisibility;
+  password?: string | null;
 }
 
 /**
@@ -117,6 +127,7 @@ export class RoomService {
    *
    * @param {string} hostName The host's name.
    * @param {string | null} visitorId The host's browser, if it said.
+   * @param {CreateRoomOptions} options Visibility and optional password.
    *
    * @returns {Promise<JoinResult>} The new room and its host.
    *
@@ -126,6 +137,7 @@ export class RoomService {
   async create(
     hostName: string,
     visitorId: string | null,
+    options: CreateRoomOptions = {},
   ): Promise<JoinResult> {
 
     const rooms = await this.store.count();
@@ -134,8 +146,11 @@ export class RoomService {
       throw new TooManyRoomsError({ rooms });
     }
 
+    const visibility = options.visibility ?? 'public';
+    const password = visibility === 'private' ? (options.password ?? null) : null;
+
     const host = createPlayer(hostName, visitorId);
-    const room = await this.createWithFreeCode(host);
+    const room = await this.createWithFreeCode(host, visibility, password);
 
     // nobody connected yet: the room expires if the host never shows up
     await this.afterChange(room);
@@ -144,6 +159,8 @@ export class RoomService {
       room_code: room.code,
       player_id: host.id,
       rooms: rooms + 1,
+      visibility,
+      has_password: password !== null,
     });
 
     this.events.publish('room.created', roomCreated(room));
@@ -158,22 +175,31 @@ export class RoomService {
    * @param {string} code The room code.
    * @param {string} playerName The player's name.
    * @param {string | null} visitorId The player's browser, if it said.
+   * @param {string | null} password The room password, when private.
    *
    * @returns {Promise<JoinResult>} The room and the new player.
    *
    * @throws {RoomNotFoundError} When the room does not exist.
    * @throws {RoomFullError} When the room reached the player limit.
+   * @throws {InvalidRoomPasswordError} When the password is wrong.
    */
   async join(
     code: string,
     playerName: string,
     visitorId: string | null,
+    password: string | null = null,
   ): Promise<JoinResult> {
 
     const player = createPlayer(playerName, visitorId);
 
     // the new player must connect within the grace period
     const change = await this.mutate(code, (room): JoinedAs => {
+
+      if (room.visibility === 'private' && room.password !== null) {
+        if (!password || !tokensMatch(room.password, password)) {
+          throw new InvalidRoomPasswordError({ code: room.code });
+        }
+      }
 
       // room reached the player limit
       if (room.players.size >= this.options.maxPlayersPerRoom) {
@@ -616,12 +642,18 @@ export class RoomService {
    * Store a new room under a code that is not in use.
    *
    * @param {Player} host The room's host.
+   * @param {RoomVisibility} visibility Who may enter the room.
+   * @param {string | null} password The room password, when private.
    *
    * @returns {Promise<Room>} The stored room.
    *
    * @throws {RoomCodeGenerationError} When every attempt collided.
    */
-  private async createWithFreeCode(host: Player): Promise<Room> {
+  private async createWithFreeCode(
+    host: Player,
+    visibility: RoomVisibility,
+    password: string | null,
+  ): Promise<Room> {
 
     // retry on collision
     for (let attempt = 0; attempt < MAX_ROOM_CODE_ATTEMPTS; attempt++) {
@@ -630,6 +662,8 @@ export class RoomService {
         code: generateRoomCode(),
         hostId: host.id,
         status: 'LOBBY',
+        visibility,
+        password,
         players: new Map([[host.id, host]]),
         round: null,
         playedChallengeIds: [],

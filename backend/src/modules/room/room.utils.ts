@@ -23,6 +23,8 @@ export function toPublicRoom(room: Room): PublicRoom {
   return {
     code: room.code,
     status: room.status,
+    visibility: room.visibility,
+    hasPassword: room.password !== null,
     hostId: room.hostId,
     players: [...room.players.values()].map((player) => ({
       id: player.id,

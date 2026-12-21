@@ -11,10 +11,23 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 
 // --- GLOBALS ---
-const nameBodySchema = z.object({
+const createRoomSchema = z.object({
   name: z.string().trim().min(1).max(20),
   // the browser's anonymous id; a bad one is dropped, never refused
   visitorId: z.uuid().nullish().catch(null),
+  visibility: z.enum(['public', 'private']).default('public'),
+  password: z.string().trim().min(1).max(50).optional().nullable(),
+}).superRefine((value, ctx) => {
+  if (value.visibility === 'private' && !value.password) {
+    ctx.addIssue({ code: 'custom', message: 'Password required', path: ['password'] });
+  }
+});
+
+const joinRoomSchema = z.object({
+  name: z.string().trim().min(1).max(20),
+  // the browser's anonymous id; a bad one is dropped, never refused
+  visitorId: z.uuid().nullish().catch(null),
+  password: z.string().trim().min(1).max(50).optional().nullable(),
 });
 
 const roomParamsSchema = z.object({
@@ -73,9 +86,15 @@ export async function roomRoutes(
 
   // create a room, the caller becomes the host
   app.post('/rooms', async (request, reply) => {
-    const { name, visitorId } = parseInput(nameBodySchema, request.body);
+    const { name, visitorId, visibility, password } = parseInput(
+      createRoomSchema,
+      request.body,
+    );
 
-    const result = await roomService.create(name, visitorId ?? null);
+    const result = await roomService.create(name, visitorId ?? null, {
+      visibility,
+      password: password ?? null,
+    });
 
     request.wideEvent?.set(joinFields(result));
 
@@ -96,11 +115,11 @@ export async function roomRoutes(
   // join an existing room
   app.post('/rooms/:code/join', async (request, reply) => {
     const { code } = parseInput(roomParamsSchema, request.params);
-    const { name, visitorId } = parseInput(nameBodySchema, request.body);
+    const { name, visitorId, password } = parseInput(joinRoomSchema, request.body);
 
     request.wideEvent?.set({ room_code: code });
 
-    const result = await roomService.join(code, name, visitorId ?? null);
+    const result = await roomService.join(code, name, visitorId ?? null, password ?? null);
 
     request.wideEvent?.set(joinFields(result));
 

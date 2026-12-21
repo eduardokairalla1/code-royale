@@ -14,6 +14,11 @@ import type { Round } from '../game/game.types.js';
 export type RoomStatus = 'LOBBY' | 'PLAYING' | 'FINISHED';
 
 /**
+ * Who may find and enter a room.
+ */
+export type RoomVisibility = 'public' | 'private';
+
+/**
  * A player inside a room.
  */
 export interface Player {
@@ -35,6 +40,8 @@ export interface Room {
   code: string;
   hostId: string;
   status: RoomStatus;
+  visibility: RoomVisibility;
+  password: string | null;
   players: Map<string, Player>;
   round: Round | null;
   playedChallengeIds: string[];
@@ -60,6 +67,8 @@ export interface PublicPlayer {
 export interface PublicRoom {
   code: string;
   status: RoomStatus;
+  visibility: RoomVisibility;
+  hasPassword: boolean;
   hostId: string;
   players: PublicPlayer[];
   round: PublicRound | null;

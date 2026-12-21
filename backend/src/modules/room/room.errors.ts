@@ -57,3 +57,12 @@ export class NotHostError extends AppError {
   static override readonly STATUS_CODE = 403;
   static override readonly LOG_LEVEL = 'warn';
 }
+
+/**
+ * Raised when joining a private room without the right password.
+ */
+export class InvalidRoomPasswordError extends AppError {
+  static override readonly MESSAGE = 'Wrong room password!';
+  static override readonly STATUS_CODE = 401;
+  static override readonly LOG_LEVEL = 'warn';
+}
