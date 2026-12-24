@@ -30,9 +30,8 @@ Play it at **[coderoyale.app](https://coderoyale.app)**.
 2. The host picks the difficulties, easy, medium, hard or any mix, and
    starts the round.
 3. Everyone gets the same challenge and the same clock. Write your
-   solution in Python, JavaScript, TypeScript, Go, Java, C, C++ or Rust,
-   with autocomplete, and run it against the examples as often as you
-   like.
+   solution in Python, JavaScript, Go, Java, C, C++ or Rust, with
+   autocomplete, and run it against the examples as often as you like.
 4. You submit once, against hidden tests. When time runs out, whatever is
    in your editor is submitted for you.
 5. The most tests passed wins, the fastest submission breaks ties. Then
