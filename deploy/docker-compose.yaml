@@ -24,7 +24,7 @@ x-backend-env: &backend-env
   MAX_CODE_LENGTH: ${MAX_CODE_LENGTH:-64000}
   # example runs at once across every room: more would only queue in piston
   MAX_CONCURRENT_RUNS: ${MAX_CONCURRENT_RUNS:-16}
-  ENABLED_LANGUAGES: ${ENABLED_LANGUAGES:-python,javascript,typescript,go,java,c,cpp,rust}
+  ENABLED_LANGUAGES: ${ENABLED_LANGUAGES:-python,javascript,go,java,c,cpp,rust}
 
   # editor language servers: signs the tickets the lsp service checks
   LSP_SECRET: ${LSP_SECRET:?set LSP_SECRET in deploy/.env}
@@ -60,7 +60,7 @@ x-lsp-env: &lsp-env
   MAX_SESSIONS: ${LSP_MAX_SESSIONS:-16}
   MAX_SESSIONS_PER_PLAYER: ${LSP_MAX_SESSIONS_PER_PLAYER:-2}
   IDLE_TIMEOUT_SECONDS: ${LSP_IDLE_TIMEOUT_SECONDS:-600}
-  ENABLED_LANGUAGES: ${ENABLED_LANGUAGES:-python,javascript,typescript,go,java,c,cpp,rust}
+  ENABLED_LANGUAGES: ${ENABLED_LANGUAGES:-python,javascript,go,java,c,cpp,rust}
 
   # spent tickets and sessions per player, shared by every instance
   REDIS_URL: redis://redis:6379

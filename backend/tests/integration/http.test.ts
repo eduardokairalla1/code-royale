@@ -156,8 +156,7 @@ describe('misc', () => {
     const { body } = await request(server, 'GET', '/api/languages');
 
     expect(body.map((language: any) => language.id)).toEqual([
-      'python', 'javascript', 'typescript', 'go', 'java',
-      'c', 'cpp', 'rust',
+      'python', 'javascript', 'go', 'java', 'c', 'cpp', 'rust',
     ]);
     expect(body.every((language: any) => language.template)).toBe(true);
   });
