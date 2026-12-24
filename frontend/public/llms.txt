@@ -12,9 +12,9 @@ account. It was made by Eduardo Kairalla to play with friends in spare time.
 - The host picks the difficulties (easy, medium, hard or any mix) and starts
   the round.
 - Everyone gets the same challenge and the same time limit.
-- Players write a solution in Python, JavaScript, TypeScript, Go, Java, C,
-  C++ or Rust, with autocomplete, and can run it against the public examples
-  as often as they like.
+- Players write a solution in Python, JavaScript, Go, Java, C, C++ or Rust,
+  with autocomplete, and can run it against the public examples as often as
+  they like.
 - Each player submits once, against hidden tests. When time runs out, what is
   in the editor is submitted automatically.
 - The most tests passed wins; the fastest submission breaks ties. After the
