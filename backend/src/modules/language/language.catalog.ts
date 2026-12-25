@@ -23,18 +23,6 @@ export const LANGUAGES: Language[] = [
     ].join('\n'),
   },
   {
-    id: 'typescript',
-    name: 'TypeScript 5.0',
-    template: [
-      '// no node types are installed: declare what you use',
-      'declare const require: any;',
-      '',
-      'const data: string[] = require(\'fs\')',
-      '  .readFileSync(0, \'utf8\').trim().split(/\\s+/);',
-      '',
-    ].join('\n'),
-  },
-  {
     id: 'go',
     name: 'Go 1.16',
     template: [

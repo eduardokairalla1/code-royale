@@ -126,8 +126,8 @@ own in `.env` before the first start anywhere but your machine.
 ## Languages
 
 Installed from [configs/piston/packages.txt](configs/piston/packages.txt):
-Python 3.12, JavaScript (Node 20), TypeScript 5.0, Go 1.16, Java 15, C and
-C++ (GCC 10) and Rust 1.68.
+Python 3.12, JavaScript (Node 20), Go 1.16, Java 15, C and C++ (GCC 10)
+and Rust 1.68.
 
 To add one, add it to `packages.txt` and run `docker compose up -d`.
 `ENABLED_LANGUAGES` in `.env` narrows what players can pick. C# and

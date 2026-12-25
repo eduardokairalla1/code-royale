@@ -33,7 +33,6 @@ import 'monaco-editor/languages/definitions/java/register';
 import 'monaco-editor/languages/definitions/javascript/register';
 import 'monaco-editor/languages/definitions/python/register';
 import 'monaco-editor/languages/definitions/rust/register';
-import 'monaco-editor/languages/definitions/typescript/register';
 
 // --- GLOBALS ---
 // syntax coloring runs on the one base worker

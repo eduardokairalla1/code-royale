@@ -32,7 +32,8 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 
-# python and javascript/typescript: servers published on npm
+# python and javascript: servers published on npm (typescript-language-server
+# needs the typescript package, even for javascript)
 WORKDIR /opt/lsp
 RUN npm init -y > /dev/null \
  && npm install --omit=dev --no-fund --no-audit \

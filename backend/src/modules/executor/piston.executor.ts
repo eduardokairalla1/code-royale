@@ -15,7 +15,6 @@ import type { ExecutionStatus } from './executor.types.js';
 const PISTON_RUNTIMES: Record<string, string> = {
   python: 'python',
   javascript: 'javascript',
-  typescript: 'typescript',
   go: 'go',
   java: 'java',
   c: 'c',

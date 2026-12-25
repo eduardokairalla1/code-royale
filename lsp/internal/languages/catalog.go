@@ -31,22 +31,6 @@ var catalog = []Language{
 		},
 	},
 	{
-		ID:       "typescript",
-		Command:  []string{"typescript-language-server", "--stdio"},
-		Document: "main.ts",
-		Files: map[string]string{
-			// no node types, as in the sandbox: the template declares require
-			"tsconfig.json": `{
-  "compilerOptions": {
-    "target": "es2022",
-    "lib": ["es2022"],
-    "types": [],
-    "strict": false
-  }
-}`,
-		},
-	},
-	{
 		ID:       "go",
 		Command:  []string{"gopls"},
 		Document: "main.go",

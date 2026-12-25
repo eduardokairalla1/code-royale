@@ -47,7 +47,7 @@ access, reachable only by the proxy.
 | Language | Server |
 |---|---|
 | Python | pyright |
-| JavaScript, TypeScript | typescript-language-server |
+| JavaScript | typescript-language-server |
 | Go | gopls |
 | C, C++ | clangd |
 | Rust | rust-analyzer |

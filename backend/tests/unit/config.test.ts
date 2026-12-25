@@ -51,7 +51,7 @@ describe('config', () => {
       maxConcurrentRuns: 16,
       redisKeyPrefix: 'code-royale:',
     });
-    expect(config.enabledLanguages).toHaveLength(8);
+    expect(config.enabledLanguages).toHaveLength(7);
   });
 
   it('splits comma separated lists, ignoring spaces and blanks', async () => {
