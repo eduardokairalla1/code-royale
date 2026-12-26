@@ -1,6 +1,6 @@
 [project]
 name = "code-royale-scribe"
-version = "0.1.1"
+version = "0.1.2"
 description = "Keeps what the Code Royale services publish: metrics today"
 authors = [{ name = "Eduardo Kairalla" }]
 license = "MIT"
