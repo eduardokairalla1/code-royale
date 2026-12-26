@@ -17,11 +17,6 @@ FROM node:24.18.0-slim
 
 ENV NODE_ENV=production
 
-# logged on every line, to tell which build wrote it
-ARG VERSION=dev
-ARG COMMIT=unknown
-ENV VERSION=$VERSION COMMIT=$COMMIT
-
 WORKDIR /app
 
 # install only what runs in production
@@ -32,6 +27,12 @@ RUN npm ci --omit=dev \
 # compiled code and the challenge catalog it reads on boot
 COPY --from=build /app/dist ./dist
 COPY challenges ./challenges
+
+# logged on every line, to tell which build wrote it; last, since it
+# changes every commit and would rebuild every layer after it
+ARG VERSION=dev
+ARG COMMIT=unknown
+ENV VERSION=$VERSION COMMIT=$COMMIT
 
 # run as the unprivileged user that ships with the image
 USER node
