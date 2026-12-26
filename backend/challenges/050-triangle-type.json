@@ -1,0 +1,28 @@
+{
+  "id": "triangle-type",
+  "title": "Triangle by sides",
+  "description": "Read three positive integers from a single line: the lengths of three sticks. If they cannot form a triangle (each side must be strictly shorter than the sum of the other two), print INVALID. Otherwise print EQUILATERAL if all sides are equal, ISOSCELES if exactly two are equal, or SCALENE if all are different.\n\nConstraints: 1 ≤ each length ≤ 10^9",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "3 4 5", "output": "SCALENE" },
+    { "input": "1 2 3", "output": "INVALID" }
+  ],
+  "tests": [
+    { "input": "1 1 1", "output": "EQUILATERAL" },
+    { "input": "2 2 3", "output": "ISOSCELES" },
+    { "input": "5 2 2", "output": "INVALID" },
+    { "input": "2 2 5", "output": "INVALID" },
+    { "input": "10 1 1", "output": "INVALID" },
+    { "input": "7 10 5", "output": "SCALENE" },
+    { "input": "1000000000 1000000000 1000000000", "output": "EQUILATERAL" },
+    { "input": "1000000000 1000000000 1", "output": "ISOSCELES" },
+    { "input": "1 1000000000 999999999", "output": "INVALID" },
+    { "input": "6 6 6", "output": "EQUILATERAL" },
+    { "input": "4 9 6", "output": "SCALENE" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "a, b, c = sorted(map(int, input().split()))\nif a + b <= c:\n    print('INVALID')\nelif a == c:\n    print('EQUILATERAL')\nelif a == b or b == c:\n    print('ISOSCELES')\nelse:\n    print('SCALENE')"
+  }
+}

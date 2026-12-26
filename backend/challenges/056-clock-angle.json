@@ -1,0 +1,28 @@
+{
+  "id": "clock-angle",
+  "title": "Clock hands angle",
+  "description": "Read a time as two integers H and M from a single line (hours and minutes, 24-hour clock). On an analog clock, the hour hand moves smoothly between the hour marks. Print the smaller angle, in degrees, between the hour and minute hands, with exactly one decimal place.\n\nConstraints: 0 ≤ H ≤ 23, 0 ≤ M ≤ 59",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "3 0", "output": "90.0" },
+    { "input": "12 30", "output": "165.0" }
+  ],
+  "tests": [
+    { "input": "0 0", "output": "0.0" },
+    { "input": "6 0", "output": "180.0" },
+    { "input": "9 0", "output": "90.0" },
+    { "input": "15 0", "output": "90.0" },
+    { "input": "23 59", "output": "5.5" },
+    { "input": "0 59", "output": "35.5" },
+    { "input": "1 5", "output": "2.5" },
+    { "input": "13 15", "output": "52.5" },
+    { "input": "18 30", "output": "15.0" },
+    { "input": "10 10", "output": "115.0" },
+    { "input": "21 36", "output": "72.0" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "h, m = map(int, input().split())\na = abs(30 * (h % 12) - 5.5 * m)\nprint(f'{min(a, 360 - a):.1f}')"
+  }
+}

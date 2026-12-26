@@ -1,0 +1,28 @@
+{
+  "id": "happy-number",
+  "title": "Happy numbers",
+  "description": "Start from N and keep replacing the number by the sum of the squares of its digits. If this eventually reaches 1, N is a happy number; otherwise it loops forever without reaching 1. Read N and print YES if it is happy, or NO otherwise.\n\nConstraints: 1 ≤ N ≤ 10^9",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "19", "output": "YES" },
+    { "input": "4", "output": "NO" }
+  ],
+  "tests": [
+    { "input": "1", "output": "YES" },
+    { "input": "2", "output": "NO" },
+    { "input": "7", "output": "YES" },
+    { "input": "10", "output": "YES" },
+    { "input": "20", "output": "NO" },
+    { "input": "100", "output": "YES" },
+    { "input": "989", "output": "YES" },
+    { "input": "999999999", "output": "NO" },
+    { "input": "1000000000", "output": "YES" },
+    { "input": "123456789", "output": "NO" },
+    { "input": "986543210", "output": "YES" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "n = int(input())\nseen = set()\nwhile n != 1 and n not in seen:\n    seen.add(n)\n    n = sum(int(c) ** 2 for c in str(n))\nprint('YES' if n == 1 else 'NO')"
+  }
+}

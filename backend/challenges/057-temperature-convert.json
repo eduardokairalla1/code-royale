@@ -1,0 +1,29 @@
+{
+  "id": "temperature-convert",
+  "title": "Temperature conversion",
+  "description": "Read a line with an integer T and a unit, C for Celsius or F for Fahrenheit, separated by a space. Convert it to the other unit using F = C × 9 / 5 + 32, and print the value rounded to exactly one decimal place, a space and the new unit.\n\nConstraints: -1000 ≤ T ≤ 1000",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "100 C", "output": "212.0 F" },
+    { "input": "50 F", "output": "10.0 C" }
+  ],
+  "tests": [
+    { "input": "0 C", "output": "32.0 F" },
+    { "input": "32 F", "output": "0.0 C" },
+    { "input": "-40 C", "output": "-40.0 F" },
+    { "input": "-40 F", "output": "-40.0 C" },
+    { "input": "37 C", "output": "98.6 F" },
+    { "input": "0 F", "output": "-17.8 C" },
+    { "input": "-1000 C", "output": "-1768.0 F" },
+    { "input": "1000 F", "output": "537.8 C" },
+    { "input": "-1000 F", "output": "-573.3 C" },
+    { "input": "1000 C", "output": "1832.0 F" },
+    { "input": "1 C", "output": "33.8 F" },
+    { "input": "98 F", "output": "36.7 C" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "t, u = input().split()\nt = int(t)\nif u == 'C':\n    print(f'{t * 9 / 5 + 32:.1f} F')\nelse:\n    print(f'{(t - 32) * 5 / 9:.1f} C')"
+  }
+}

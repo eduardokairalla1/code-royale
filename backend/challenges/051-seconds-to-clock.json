@@ -1,0 +1,27 @@
+{
+  "id": "seconds-to-clock",
+  "title": "Seconds to clock",
+  "description": "Read a number of seconds S and print it as hours, minutes and seconds in the format H:MM:SS. Minutes and seconds always have two digits; hours have no leading zeros and may be larger than 23.\n\nConstraints: 0 ≤ S ≤ 10^9",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "3725", "output": "1:02:05" },
+    { "input": "59", "output": "0:00:59" }
+  ],
+  "tests": [
+    { "input": "0", "output": "0:00:00" },
+    { "input": "60", "output": "0:01:00" },
+    { "input": "3599", "output": "0:59:59" },
+    { "input": "3600", "output": "1:00:00" },
+    { "input": "86399", "output": "23:59:59" },
+    { "input": "86400", "output": "24:00:00" },
+    { "input": "45296", "output": "12:34:56" },
+    { "input": "360000", "output": "100:00:00" },
+    { "input": "999999999", "output": "277777:46:39" },
+    { "input": "1000000000", "output": "277777:46:40" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "s = int(input())\nprint(f'{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}')"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "reverse-number",
+  "title": "Reverse a number",
+  "description": "Read an integer N and print it with its digits in reverse order. Keep the minus sign in front if N is negative, and drop any leading zeros the reversal creates.\n\nConstraints: -10^9 ≤ N ≤ 10^9",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "1234", "output": "4321" },
+    { "input": "-560", "output": "-65" }
+  ],
+  "tests": [
+    { "input": "0", "output": "0" },
+    { "input": "7", "output": "7" },
+    { "input": "-8", "output": "-8" },
+    { "input": "10", "output": "1" },
+    { "input": "1000000000", "output": "1" },
+    { "input": "-1000000000", "output": "-1" },
+    { "input": "120021", "output": "120021" },
+    { "input": "-987654321", "output": "-123456789" },
+    { "input": "505", "output": "505" },
+    { "input": "999999999", "output": "999999999" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "n = int(input())\nr = int(str(abs(n))[::-1])\nprint(-r if n < 0 else r)"
+  }
+}
