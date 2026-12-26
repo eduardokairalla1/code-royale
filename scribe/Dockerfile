@@ -30,11 +30,6 @@ RUN uv sync --frozen --no-dev
 # --- Production ---
 FROM python:3.13.7-slim-bookworm
 
-# logged on every line, to tell which build wrote it
-ARG VERSION=dev
-ARG COMMIT=unknown
-ENV VERSION=$VERSION COMMIT=$COMMIT
-
 # locale and timezone
 ENV LC_ALL=C.UTF-8
 ENV LANG=C.UTF-8
@@ -56,6 +51,12 @@ WORKDIR /app
 
 # copy built application from build stage
 COPY --from=build --chown=app:app /app /app
+
+# logged on every line, to tell which build wrote it; last, since it
+# changes every commit and would rebuild every layer after it
+ARG VERSION=dev
+ARG COMMIT=unknown
+ENV VERSION=$VERSION COMMIT=$COMMIT
 
 # switch to the non-root user
 USER app
