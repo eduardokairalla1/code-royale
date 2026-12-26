@@ -1,0 +1,25 @@
+{
+  "id": "square-difference",
+  "title": "Square of sum vs sum of squares",
+  "description": "Read N. Compute the square of the sum 1 + 2 + ... + N, and the sum of the squares 1^2 + 2^2 + ... + N^2. Print the first value minus the second.\n\nConstraints: 1 ≤ N ≤ 50 000",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "3", "output": "22" },
+    { "input": "1", "output": "0" }
+  ],
+  "tests": [
+    { "input": "2", "output": "4" },
+    { "input": "5", "output": "170" },
+    { "input": "10", "output": "2640" },
+    { "input": "100", "output": "25164150" },
+    { "input": "1000", "output": "250166416500" },
+    { "input": "12345", "output": "5806679228129780" },
+    { "input": "49999", "output": "1562395835208325000" },
+    { "input": "50000", "output": "1562520832708325000" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "n = int(input())\ns = n * (n + 1) // 2\nq = n * (n + 1) * (2 * n + 1) // 6\nprint(s * s - q)"
+  }
+}

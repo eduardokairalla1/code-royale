@@ -1,0 +1,29 @@
+{
+  "id": "armstrong-number",
+  "title": "Armstrong numbers",
+  "description": "A number with K digits is an Armstrong number when the sum of each of its digits raised to the power K equals the number itself. For example, 153 has 3 digits and 1^3 + 5^3 + 3^3 = 153. Read N and print YES if it is an Armstrong number, or NO otherwise.\n\nConstraints: 0 ≤ N ≤ 10^9",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "153", "output": "YES" },
+    { "input": "154", "output": "NO" }
+  ],
+  "tests": [
+    { "input": "0", "output": "YES" },
+    { "input": "9", "output": "YES" },
+    { "input": "10", "output": "NO" },
+    { "input": "370", "output": "YES" },
+    { "input": "371", "output": "YES" },
+    { "input": "407", "output": "YES" },
+    { "input": "1634", "output": "YES" },
+    { "input": "9474", "output": "YES" },
+    { "input": "9475", "output": "NO" },
+    { "input": "548834", "output": "YES" },
+    { "input": "912985153", "output": "YES" },
+    { "input": "1000000000", "output": "NO" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "s = input().strip()\nk = len(s)\nprint('YES' if sum(int(c) ** k for c in s) == int(s) else 'NO')"
+  }
+}

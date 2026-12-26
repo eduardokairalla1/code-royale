@@ -1,0 +1,28 @@
+{
+  "id": "goldbach-pairs",
+  "title": "Goldbach pairs",
+  "description": "Goldbach guessed that every even number greater than 2 is the sum of two primes. Nobody has proved it, but it holds for every number you will get here.\n\nRead an even number N and count the pairs of primes p ≤ q with p + q = N. Print three numbers on one line, separated by spaces: the number of pairs, then the pair with the smallest p (p first).\n\nConstraints: 4 ≤ N ≤ 2 × 10^5, N is even",
+  "difficulty": "medium",
+  "timeLimitSeconds": 600,
+  "examples": [
+    { "input": "10", "output": "2 3 7" },
+    { "input": "28", "output": "2 5 23" }
+  ],
+  "tests": [
+    { "input": "4", "output": "1 2 2" },
+    { "input": "6", "output": "1 3 3" },
+    { "input": "8", "output": "1 3 5" },
+    { "input": "12", "output": "1 5 7" },
+    { "input": "100", "output": "6 3 97" },
+    { "input": "128", "output": "3 19 109" },
+    { "input": "3458", "output": "57 67 3391" },
+    { "input": "99998", "output": "605 7 99991" },
+    { "input": "100000", "output": "810 11 99989" },
+    { "input": "199996", "output": "1071 29 199967" },
+    { "input": "200000", "output": "1417 67 199933" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "n = int(input())\nsieve = [True] * (n + 1)\nsieve[0] = sieve[1] = False\nfor i in range(2, int(n ** 0.5) + 1):\n    if sieve[i]:\n        sieve[i * i::i] = [False] * len(range(i * i, n + 1, i))\ncount = 0\nfirst = None\nfor p in range(2, n // 2 + 1):\n    if sieve[p] and sieve[n - p]:\n        count += 1\n        if first is None:\n            first = p\nprint(count, first, n - first)"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "fair-split",
+  "title": "Fair split",
+  "description": "Two friends want to split a pile of gifts. The first line has N, the second line has the value of each of the N gifts. Every gift goes to exactly one friend (a friend may get nothing). Print the smallest possible difference between the total values the two friends receive.\n\nConstraints: 1 ≤ N ≤ 100, 1 ≤ each value ≤ 500",
+  "difficulty": "hard",
+  "timeLimitSeconds": 900,
+  "examples": [
+    { "input": "4\n1 6 11 5", "output": "1" },
+    { "input": "1\n9", "output": "9" }
+  ],
+  "tests": [
+    { "input": "2\n4 4", "output": "0" },
+    { "input": "2\n1 500", "output": "499" },
+    { "input": "3\n3 1 1", "output": "1" },
+    { "input": "5\n2 2 2 2 2", "output": "2" },
+    { "input": "6\n1 2 4 8 16 32", "output": "1" },
+    { "input": "4\n100 1 1 1", "output": "97" },
+    { "input": "12\n49 35 33 48 35 9 32 2 9 1 39 6", "output": "0" },
+    { "input": "100\n323 142 414 100 23 291 370 271 312 100 323 333 56 185 144 381 408 199 192 79 92 95 201 489 174 318 92 308 204 305 130 261 338 82 57 377 51 350 185 448 330 241 157 8 13 190 353 272 272 303 180 154 475 191 102 221 313 462 195 63 460 68 401 479 42 289 16 8 460 110 336 200 119 265 241 425 378 337 294 85 353 348 202 359 331 321 432 225 73 296 309 58 232 386 236 450 470 97 295 166", "output": "0" },
+    { "input": "100\n437 449 464 424 435 418 429 498 414 422 470 477 431 411 400 425 499 497 457 480 492 402 447 498 437 498 421 493 451 428 431 468 402 476 446 495 500 469 419 402 481 488 437 454 447 453 487 461 406 465 499 457 491 459 458 412 488 465 444 424 432 406 442 428 458 418 441 408 417 499 420 478 433 428 411 400 483 490 448 477 500 457 425 441 463 497 449 496 466 435 424 411 438 499 458 468 417 414 464 462", "output": "1" },
+    { "input": "100\n2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 1", "output": "1" },
+    { "input": "37\n497 387 153 133 294 336 381 330 451 235 361 477 474 433 230 272 402 400 127 457 272 340 108 141 342 373 148 113 420 204 265 111 223 104 120 337 457", "output": "0" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "n = int(input())\na = list(map(int, input().split()))\ntotal = sum(a)\nreach = 1  # bit s is set when some gifts sum to s\nfor x in a:\n    reach |= reach << x\nbest = total\nfor s in range(total // 2, -1, -1):\n    if reach >> s & 1:\n        best = total - 2 * s\n        break\nprint(best)"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "perfect-number",
+  "title": "Perfect, abundant or deficient",
+  "description": "A proper divisor of N is a positive divisor smaller than N. Read N and add up its proper divisors. Print PERFECT if the sum equals N, ABUNDANT if it is larger than N, or DEFICIENT if it is smaller.\n\nConstraints: 1 ≤ N ≤ 10^6",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "28", "output": "PERFECT" },
+    { "input": "12", "output": "ABUNDANT" }
+  ],
+  "tests": [
+    { "input": "1", "output": "DEFICIENT" },
+    { "input": "2", "output": "DEFICIENT" },
+    { "input": "6", "output": "PERFECT" },
+    { "input": "8", "output": "DEFICIENT" },
+    { "input": "18", "output": "ABUNDANT" },
+    { "input": "496", "output": "PERFECT" },
+    { "input": "945", "output": "ABUNDANT" },
+    { "input": "8128", "output": "PERFECT" },
+    { "input": "999983", "output": "DEFICIENT" },
+    { "input": "720720", "output": "ABUNDANT" },
+    { "input": "1000000", "output": "ABUNDANT" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "n = int(input())\ntotal = 0\ni = 1\nwhile i * i <= n:\n    if n % i == 0:\n        total += i\n        if i != n // i:\n            total += n // i\n    i += 1\ntotal -= n\nif total == n:\n    print('PERFECT')\nelif total > n:\n    print('ABUNDANT')\nelse:\n    print('DEFICIENT')"
+  }
+}

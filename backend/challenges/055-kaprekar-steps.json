@@ -1,0 +1,27 @@
+{
+  "id": "kaprekar-steps",
+  "title": "Kaprekar steps",
+  "description": "Take a four-digit number. Arrange its digits in descending order and in ascending order, and subtract the smaller number from the larger. Always keep four digits, padding with leading zeros (for example, 0999 gives 9990 and 0999). Repeating this always reaches 6174. Read N and print how many subtractions it takes to reach 6174.\n\nConstraints: 1000 ≤ N ≤ 9999, the digits of N are not all equal",
+  "difficulty": "easy",
+  "timeLimitSeconds": 300,
+  "examples": [
+    { "input": "3524", "output": "3" },
+    { "input": "6174", "output": "0" }
+  ],
+  "tests": [
+    { "input": "1000", "output": "5" },
+    { "input": "2111", "output": "5" },
+    { "input": "9998", "output": "5" },
+    { "input": "1234", "output": "3" },
+    { "input": "4321", "output": "3" },
+    { "input": "7641", "output": "1" },
+    { "input": "9831", "output": "7" },
+    { "input": "5200", "output": "7" },
+    { "input": "1112", "output": "5" },
+    { "input": "8082", "output": "2" }
+  ],
+  "solution": {
+    "language": "python",
+    "code": "n = int(input())\nsteps = 0\nwhile n != 6174:\n    d = sorted(f'{n:04d}')\n    n = int(''.join(reversed(d))) - int(''.join(d))\n    steps += 1\nprint(steps)"
+  }
+}
