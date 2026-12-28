@@ -47,3 +47,5 @@ merged, the challenge joins the draw, credited to its author.
 - There are no accounts, ads or payments.
 - Privacy: https://coderoyale.app/privacy says what is kept and for how
   long: no cookies or trackers, anonymous metrics for 12 months.
+- About: https://coderoyale.app/about tells who made the game, why, and how
+  to reach him.
