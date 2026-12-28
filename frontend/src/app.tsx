@@ -36,22 +36,35 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/game/:code" element={<RoomPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route
-          path="/create"
-          element={(
-            <Suspense fallback={<Scribble label="Sharpening the pencil..." />}>
-              <CreatorPage />
-            </Suspense>
-          )}
-        />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
+  );
+}
+
+/**
+ * Render the page of the current url, under any router: the browser's, or
+ * the build's when it writes each page's html.
+ *
+ * @returns {JSX.Element} Every page, by path.
+ */
+export function AppRoutes() {
+
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/game/:code" element={<RoomPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route
+        path="/create"
+        element={(
+          <Suspense fallback={<Scribble label="Sharpening the pencil..." />}>
+            <CreatorPage />
+          </Suspense>
+        )}
+      />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 
