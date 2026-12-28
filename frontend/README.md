@@ -72,6 +72,13 @@ when an event gets a field, the browser a new key or the site a third
 party. Fonts are bundled with @fontsource, so no font provider sees the
 visitors.
 
+The public pages are listed in `src/shared/pages.ts`, and a new one goes
+there. The build (`pages.plugin.ts`) writes an html file for each from
+`index.html`, with its own title, description and canonical link, plus
+`404.html` and `sitemap.xml`: search engines then see every url as a page
+of its own, not a copy of the home. nginx serves those files and answers
+404 for any other path.
+
 The room page switches screens (lobby, round, results) on each state the
 server sends. The editor's code is saved in the browser and synced to the
 server, which submits it when time runs out.
