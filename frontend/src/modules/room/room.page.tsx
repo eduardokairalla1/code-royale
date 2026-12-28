@@ -3,6 +3,8 @@
  */
 
 // --- IMPORTS ---
+import { roomTitle } from '../../shared/pages.ts';
+import { usePageTitle } from '../../shared/use-page-title.ts';
 import { JoinRoom } from './join-room.tsx';
 import { RoomView } from './room-view.tsx';
 import { clearSession } from './room.session.ts';
@@ -24,6 +26,8 @@ export function RoomPage() {
 
   const params = useParams();
   const code = normalizeRoomCode(params.code ?? '');
+
+  usePageTitle(roomTitle(code));
 
   // remount on another code, so nothing leaks between rooms
   return <RoomEntry key={code} code={code} />;

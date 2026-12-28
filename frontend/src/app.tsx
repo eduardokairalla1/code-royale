@@ -10,6 +10,8 @@ import { AboutPage } from './modules/about/about.page.tsx';
 import { HomePage } from './modules/home/home.page.tsx';
 import { PrivacyPage } from './modules/privacy/privacy.page.tsx';
 import { RoomPage } from './modules/room/room.page.tsx';
+import { NOT_FOUND } from './shared/pages.ts';
+import { usePageTitle } from './shared/use-page-title.ts';
 import { lazy } from 'react';
 import { Suspense } from 'react';
 import { BrowserRouter } from 'react-router';
@@ -61,6 +63,8 @@ export function App() {
 function NotFoundPage() {
 
   const navigate = useNavigate();
+
+  usePageTitle(NOT_FOUND.title);
 
   return (
     <Notice

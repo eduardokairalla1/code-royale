@@ -7,6 +7,8 @@ import photo from '../../assets/eduardo.jpg';
 import { Logo } from '../../components/logo/logo.tsx';
 import { Paper } from '../../components/paper/paper.tsx';
 import { SketchFrame } from '../../components/sketch-frame/sketch-frame.tsx';
+import { pageTitle } from '../../shared/pages.ts';
+import { usePageTitle } from '../../shared/use-page-title.ts';
 import styles from './about.module.css';
 import { motion } from 'motion/react';
 import { useEffect } from 'react';
@@ -44,6 +46,8 @@ const PROJECTS = [
  * @returns {JSX.Element} The page.
  */
 export function AboutPage() {
+
+  usePageTitle(pageTitle('/about'));
 
   // reached from a footer: start at the top, not where the link was
   useEffect(() => {
