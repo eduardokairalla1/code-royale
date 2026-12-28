@@ -1,10 +1,12 @@
 /**
- * Build plugin: one html file per public page, plus the not found page and
- * the sitemap.
+ * Build plugin: one html file per public page, plus the not found page, an
+ * empty shell for rooms, and the sitemap.
  *
  * The site is a single page app: without this, every url would get the
  * home's html, title and canonical link, and search engines would take
- * every page for a copy of the home.
+ * every page for a copy of the home. Pages marked to prerender also get
+ * their content, rendered by the app itself in node, so crawlers that run
+ * no scripts (the AI ones) read the page, not an empty root.
  */
 
 // --- IMPORTS ---
@@ -12,14 +14,28 @@ import { NOT_FOUND } from './src/shared/pages.ts';
 import { PAGES } from './src/shared/pages.ts';
 import { SITE_URL } from './src/shared/pages.ts';
 import type { Page } from './src/shared/pages.ts';
+import react from '@vitejs/plugin-react';
 import { mkdirSync } from 'node:fs';
 import { readFileSync } from 'node:fs';
+import { rmSync } from 'node:fs';
 import { writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { join } from 'node:path';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { build } from 'vite';
 import type { Plugin } from 'vite';
 
+// --- GLOBALS ---
+// renders a path to the html of its page
+const SERVER_ENTRY = 'src/entry-server.tsx';
+
 // --- CODE ---
+/**
+ * Renders a page's content to html.
+ */
+type Render = (path: string) => string;
+
 /**
  * Write the pages' html files and the sitemap once the build is done.
  *
@@ -27,29 +43,92 @@ import type { Plugin } from 'vite';
  */
 export function pagesPlugin(): Plugin {
 
+  let root = process.cwd();
   let outDir = 'dist';
 
   return {
     name: 'code-royale-pages',
-    apply: 'build',
+
+    // the browser build only: not the server one it starts itself
+    apply: (config, env) => env.command === 'build' && !config.build?.ssr,
 
     configResolved(config) {
-      outDir = config.build.outDir;
+      root = config.root;
+      outDir = resolve(config.root, config.build.outDir);
     },
 
-    closeBundle() {
+    async closeBundle() {
 
-      const home = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const shell = readFileSync(join(outDir, 'index.html'), 'utf8');
+      const serverDir = join(root, 'node_modules', '.cache', 'prerender');
+      const render = await serverRender(root, serverDir);
 
-      // the home keeps index.html as written
-      for (const page of PAGES.filter((item) => item.path !== '/')) {
-        write(join(outDir, page.path, 'index.html'), pageHtml(home, page));
+      for (const page of PAGES) {
+
+        // the home keeps index.html's head as written
+        let html = page.path === '/' ? shell : pageHtml(shell, page);
+
+        if (page.prerender) {
+          html = withContent(html, render(page.path));
+        }
+
+        write(join(outDir, page.path, 'index.html'), html);
       }
 
-      write(join(outDir, '404.html'), notFoundHtml(home));
+      // rooms: the app alone, never the home's content for a moment
+      write(join(outDir, 'app.html'), shell);
+      write(join(outDir, '404.html'), notFoundHtml(shell));
       write(join(outDir, 'sitemap.xml'), sitemap(PAGES));
+
+      // only now: a page may have loaded a chunk of it while rendering
+      rmSync(serverDir, { recursive: true, force: true });
     },
   };
+}
+
+/**
+ * Build the app for node and load its renderer.
+ *
+ * @param {string} root The frontend folder.
+ * @param {string} outDir Where to build it: inside node_modules, so
+ *                        anything left unbundled still resolves.
+ *
+ * @returns {Promise<Render>} Renders a path to its page's html.
+ */
+async function serverRender(root: string, outDir: string): Promise<Render> {
+
+  await build({
+    configFile: false,
+    root,
+    logLevel: 'warn',
+    plugins: [react()],
+    // one file with every dependency: nothing to install next to it
+    ssr: { noExternal: true },
+    build: { ssr: SERVER_ENTRY, outDir, emptyOutDir: true },
+  });
+
+  const entry = pathToFileURL(join(outDir, 'entry-server.js')).href;
+  const module = await import(entry) as { render: Render };
+
+  return module.render;
+}
+
+/**
+ * Put a page's rendered content inside the html's root element, for the
+ * app to replace once it starts.
+ *
+ * @param {string} html The page's html.
+ * @param {string} content The rendered content.
+ *
+ * @returns {string} The html with the content in.
+ */
+export function withContent(html: string, content: string): string {
+
+  return replaceOnce(
+    html,
+    /<div id="root"><\/div>/,
+    `<div id="root">${content}</div>`,
+  );
 }
 
 /**

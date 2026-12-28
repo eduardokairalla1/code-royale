@@ -7,6 +7,7 @@
 import { notFoundHtml } from '../../pages.plugin.ts';
 import { pageHtml } from '../../pages.plugin.ts';
 import { sitemap } from '../../pages.plugin.ts';
+import { withContent } from '../../pages.plugin.ts';
 import { NOT_FOUND } from '../../src/shared/pages.ts';
 import { PAGES } from '../../src/shared/pages.ts';
 import { pageTitle } from '../../src/shared/pages.ts';
@@ -100,6 +101,15 @@ describe('pages', () => {
     expect(html).toContain('<meta name="robots" content="noindex" />');
     expect(html).not.toContain('rel="canonical"');
     expect(html).not.toContain('property="og:url"');
+  });
+
+  it('puts a page\'s rendered content inside the root', () => {
+    const html = withContent(HOME, '<main>Hello $& friends</main>');
+
+    expect(html).toContain(
+      '<div id="root"><main>Hello $& friends</main></div>',
+    );
+    expect(html).not.toContain('<div id="root"></div>');
   });
 
   it('lists every page in the sitemap', () => {

@@ -2,7 +2,9 @@
  * The site's public pages, as search engines and link previews see them.
  *
  * The build writes one html file per page from this list, so each url has
- * its own title, description and canonical link before any script runs.
+ * its own title, description and canonical link before any script runs,
+ * and, for the pages marked so, its content too: AI crawlers run no
+ * scripts, and would otherwise read an empty page.
  */
 
 // --- GLOBALS ---
@@ -16,6 +18,7 @@ export const PAGES: Page[] = [
   {
     path: '/',
     title: 'Code Royale: a multiplayer coding game to play with friends',
+    prerender: true,
   },
   {
     path: '/create',
@@ -30,6 +33,7 @@ export const PAGES: Page[] = [
     description: 'Who made Code Royale and why: a free, open source '
       + 'multiplayer coding game, built to play with friends and now a '
       + 'community project.',
+    prerender: true,
   },
   {
     path: '/privacy',
@@ -37,6 +41,7 @@ export const PAGES: Page[] = [
     description: 'What Code Royale keeps about players, for how long and '
       + 'why: no accounts, no cookies, no trackers, and anonymous metrics '
       + 'for 12 months.',
+    prerender: true,
   },
 ];
 
@@ -57,6 +62,9 @@ export interface Page {
   title: string;
   // left out for the home, whose head index.html holds
   description?: string;
+  // render its content into the html at build time; left out for pages
+  // that need the browser, like the creator and its editor
+  prerender?: boolean;
 }
 
 /**
