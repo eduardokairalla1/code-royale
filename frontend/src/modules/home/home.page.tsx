@@ -18,6 +18,7 @@ import { readPlayerName } from '../room/room.session.ts';
 import { savePlayerName } from '../room/room.session.ts';
 import { saveSession } from '../room/room.session.ts';
 import type { JoinResponse } from '../room/room.types.ts';
+import { Faq } from './faq.tsx';
 import styles from './home.module.css';
 import { motion } from 'motion/react';
 import type { FormEvent } from 'react';
@@ -207,6 +208,8 @@ export function HomePage() {
           Got a challenge in mind? <strong>Create one →</strong>
         </Link>
       </motion.div>
+
+      <Faq />
 
       <motion.footer
         className={styles.footer}
