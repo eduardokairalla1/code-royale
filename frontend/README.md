@@ -40,7 +40,7 @@ proxy on the same origin, which is how the published image is built.
 
 ```
 src/
-├── main.tsx, app.tsx    # routes: /, /game/:code, /create, /privacy
+├── main.tsx, app.tsx    # routes: /, /game/:code, /create, /privacy, /about
 ├── config.ts            # the env vars above
 ├── styles/              # design tokens
 ├── shared/              # http client, errors, storage, sketch helpers
@@ -52,6 +52,7 @@ src/
     ├── notebook/        # a sheet to draw and write on during a round
     ├── creator/         # write a challenge, then send it to GitHub
     ├── privacy/         # what is kept about players, and forgetting it
+    ├── about/           # who made the game, and how to reach him
     └── language/        # language picker
 ```
 
