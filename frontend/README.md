@@ -79,6 +79,13 @@ there. The build (`pages.plugin.ts`) writes an html file for each from
 of its own, not a copy of the home. nginx serves those files and answers
 404 for any other path.
 
+Pages marked `prerender` also ship their content: the build renders them
+in node through `src/entry-server.tsx`, and the app replaces that html
+once it starts. AI crawlers run no scripts, so without it they would read
+an empty page. A prerendered page must render without the browser:
+storage and `window` only in effects or behind a `try`. Rooms get
+`app.html`, the app with no page content.
+
 The room page switches screens (lobby, round, results) on each state the
 server sends. The editor's code is saved in the browser and synced to the
 server, which submits it when time runs out.
