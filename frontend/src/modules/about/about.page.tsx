@@ -80,8 +80,8 @@ export function AboutPage() {
             >
               <img
                 src={photo}
-                width={768}
-                height={1024}
+                width={440}
+                height={587}
                 alt="Eduardo smiling, with the Golden Gate Bridge behind him"
               />
               <figcaption>me and the Golden Gate</figcaption>
