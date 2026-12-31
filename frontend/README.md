@@ -40,7 +40,7 @@ proxy on the same origin, which is how the published image is built.
 
 ```
 src/
-├── main.tsx, app.tsx    # routes: /, /game/:code, /create, /privacy
+├── main.tsx, app.tsx    # routes: /, /game/:code, /create, /privacy, /about
 ├── config.ts            # the env vars above
 ├── styles/              # design tokens
 ├── shared/              # http client, errors, storage, sketch helpers
@@ -52,6 +52,7 @@ src/
     ├── notebook/        # a sheet to draw and write on during a round
     ├── creator/         # write a challenge, then send it to GitHub
     ├── privacy/         # what is kept about players, and forgetting it
+    ├── about/           # who made the game, and how to reach him
     └── language/        # language picker
 ```
 
@@ -70,6 +71,13 @@ The privacy page lists everything kept about players: keep it in step
 when an event gets a field, the browser a new key or the site a third
 party. Fonts are bundled with @fontsource, so no font provider sees the
 visitors.
+
+The public pages are listed in `src/shared/pages.ts`, and a new one goes
+there. The build (`pages.plugin.ts`) writes an html file for each from
+`index.html`, with its own title, description and canonical link, plus
+`404.html` and `sitemap.xml`: search engines then see every url as a page
+of its own, not a copy of the home. nginx serves those files and answers
+404 for any other path.
 
 The room page switches screens (lobby, round, results) on each state the
 server sends. The editor's code is saved in the browser and synced to the

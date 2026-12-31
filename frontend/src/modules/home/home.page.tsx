@@ -8,6 +8,8 @@ import { Logo } from '../../components/logo/logo.tsx';
 import { Paper } from '../../components/paper/paper.tsx';
 import { TextField } from '../../components/text-field/text-field.tsx';
 import { describeUnknownError } from '../../shared/errors.ts';
+import { pageTitle } from '../../shared/pages.ts';
+import { usePageTitle } from '../../shared/use-page-title.ts';
 import { createRoom } from '../room/room.api.ts';
 import { joinRoom } from '../room/room.api.ts';
 import { checkCode } from '../room/room.schemas.ts';
@@ -44,6 +46,8 @@ type Pending = 'create' | 'join' | null;
  * @returns {JSX.Element} The home.
  */
 export function HomePage() {
+
+  usePageTitle(pageTitle('/'));
 
   const navigate = useNavigate();
 
@@ -219,7 +223,7 @@ export function HomePage() {
           <Link to="/privacy">Privacy</Link>
         </p>
         <p>
-          Created by Eduardo Kairalla
+          Created by <Link to="/about">Eduardo Kairalla</Link>
           {AUTHOR_LINKS.map((link) => (
             <span key={link.href}>
               {' · '}

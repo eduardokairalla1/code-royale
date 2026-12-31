@@ -1,0 +1,82 @@
+/**
+ * The site's public pages, as search engines and link previews see them.
+ *
+ * The build writes one html file per page from this list, so each url has
+ * its own title, description and canonical link before any script runs.
+ */
+
+// --- GLOBALS ---
+export const SITE_URL = 'https://coderoyale.app';
+
+const SITE_NAME = 'Code Royale';
+
+// NOTE: the home's head is written by hand in index.html: keep its title
+//       in step with this one
+export const PAGES: Page[] = [
+  {
+    path: '/',
+    title: 'Code Royale: a multiplayer coding game to play with friends',
+  },
+  {
+    path: '/create',
+    title: `Create a challenge · ${SITE_NAME}`,
+    description: 'Write a coding challenge for Code Royale: a statement, '
+      + 'examples and hidden tests, checked against your own solution, then '
+      + 'sent to the game as a pull request on GitHub.',
+  },
+  {
+    path: '/about',
+    title: `Who made this · ${SITE_NAME}`,
+    description: 'Who made Code Royale and why: a free, open source '
+      + 'multiplayer coding game, built to play with friends and now a '
+      + 'community project.',
+  },
+  {
+    path: '/privacy',
+    title: `Privacy · ${SITE_NAME}`,
+    description: 'What Code Royale keeps about players, for how long and '
+      + 'why: no accounts, no cookies, no trackers, and anonymous metrics '
+      + 'for 12 months.',
+  },
+];
+
+// served for any url that is not a page; never indexed
+export const NOT_FOUND: Page = {
+  path: '/404',
+  title: `Page not found · ${SITE_NAME}`,
+  description: 'This page does not exist. Code Royale is a free '
+    + 'multiplayer coding game to play with friends.',
+};
+
+// --- CODE ---
+/**
+ * A public page of the site.
+ */
+export interface Page {
+  path: string;
+  title: string;
+  // left out for the home, whose head index.html holds
+  description?: string;
+}
+
+/**
+ * The title of a page, as the browser tab shows it.
+ *
+ * @param {string} path The page's path.
+ *
+ * @returns {string} Its title, or the not found one for an unknown path.
+ */
+export function pageTitle(path: string): string {
+  return PAGES.find((page) => page.path === path)?.title ?? NOT_FOUND.title;
+}
+
+/**
+ * The title of a room's tab.
+ *
+ * @param {string} code The room code.
+ *
+ * @returns {string} The title.
+ */
+export function roomTitle(code: string): string {
+  return `Room ${code} · ${SITE_NAME}`;
+}
