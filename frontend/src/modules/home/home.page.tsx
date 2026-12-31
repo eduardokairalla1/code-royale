@@ -20,6 +20,7 @@ import { saveSession } from '../room/room.session.ts';
 import type { JoinResponse } from '../room/room.types.ts';
 import { Faq } from './faq.tsx';
 import styles from './home.module.css';
+import { ScrollHint } from './scroll-hint.tsx';
 import { motion } from 'motion/react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
@@ -239,6 +240,8 @@ export function HomePage() {
       </motion.footer>
 
       <Faq />
+
+      <ScrollHint target="faq-title" label="Questions" />
     </main>
   );
 }

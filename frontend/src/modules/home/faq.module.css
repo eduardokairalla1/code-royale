@@ -9,6 +9,7 @@
 }
 
 .title {
+  scroll-margin-top: var(--space-6);
   font-size: clamp(32px, 5vw, 42px);
   color: var(--crown);
   -webkit-text-stroke: 2px var(--ink);
