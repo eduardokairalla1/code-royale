@@ -9,7 +9,9 @@ import {
 } from '../../components/confirm-dialog/confirm-dialog.tsx';
 import { Logo } from '../../components/logo/logo.tsx';
 import { Paper } from '../../components/paper/paper.tsx';
+import { pageTitle } from '../../shared/pages.ts';
 import { clearAllStored } from '../../shared/storage.ts';
+import { usePageTitle } from '../../shared/use-page-title.ts';
 import { storedVisitorId } from '../../shared/visitor.ts';
 import styles from './privacy.module.css';
 import { motion } from 'motion/react';
@@ -18,7 +20,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 // --- GLOBALS ---
-const UPDATED = 'December 17, 2026';
+const UPDATED = 'December 28, 2026';
 
 const CONTACT = 'eduardokairalla123@gmail.com';
 
@@ -42,6 +44,8 @@ const BROWSER_ITEMS = [
  * @returns {JSX.Element} The page.
  */
 export function PrivacyPage() {
+
+  usePageTitle(pageTitle('/privacy'));
 
   const [visitor, setVisitor] = useState(storedVisitorId);
   const [confirmForget, setConfirmForget] = useState(false);
@@ -137,6 +141,19 @@ export function PrivacyPage() {
                 number this browser made up.
               </p>
               <p>These metrics are kept for 12 months, then deleted.</p>
+            </section>
+
+            <section>
+              <h2>Page visits</h2>
+              <p>
+                Each page opened is counted: when, which page, the city and
+                country our network provider places the visit in, and what
+                sent you here, as a kind of site: a search engine, an AI
+                assistant, social media, another site, or none. Never that
+                site&apos;s address, your IP address or your browser. For
+                bots, the name they give themselves. These counts are kept
+                for 12 months, then deleted.
+              </p>
             </section>
 
             <section>

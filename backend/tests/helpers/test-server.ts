@@ -122,14 +122,18 @@ export function testKeyPrefix(): string {
  * @param {string} path The path, e.g. "/rooms".
  * @param {unknown} body The json body, if any.
  *
- * @returns {Promise<{ status: number, body: any }>} The status and body.
+ * @returns {Promise<object>} The status, headers and body.
  */
 export async function request(
   server: TestServer,
   method: string,
   path: string,
   body?: unknown,
-): Promise<{ status: number; body: any }> {
+): Promise<{
+  status: number;
+  headers: Record<string, string>;
+  body: any;
+}> {
 
   const response = await fetch(server.url + path, {
     method,
@@ -137,7 +141,11 @@ export async function request(
     body: body === undefined ? null : JSON.stringify(body),
   });
 
-  return { status: response.status, body: await response.json() };
+  return {
+    status: response.status,
+    headers: Object.fromEntries(response.headers),
+    body: await response.json(),
+  };
 }
 
 /**

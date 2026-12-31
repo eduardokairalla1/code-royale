@@ -13,6 +13,8 @@
 
 .name {
   display: flex;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0 0.3em;
