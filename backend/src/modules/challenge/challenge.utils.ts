@@ -4,6 +4,7 @@
 
 // --- IMPORTS ---
 import type { Challenge } from './challenge.types.js';
+import type { ChallengeSummary } from './challenge.types.js';
 import type { PublicChallenge } from './challenge.types.js';
 
 // --- CODE ---
@@ -23,6 +24,23 @@ export function toPublicChallenge(challenge: Challenge): PublicChallenge {
     difficulty: challenge.difficulty,
     timeLimitSeconds: challenge.timeLimitSeconds,
     examples: challenge.examples,
+    author: challenge.author ?? null,
+  };
+}
+
+/**
+ * Build a challenge's entry in the public catalog.
+ *
+ * @param {Challenge} challenge The challenge.
+ *
+ * @returns {ChallengeSummary} Its id, title, difficulty and author.
+ */
+export function toChallengeSummary(challenge: Challenge): ChallengeSummary {
+
+  return {
+    id: challenge.id,
+    title: challenge.title,
+    difficulty: challenge.difficulty,
     author: challenge.author ?? null,
   };
 }

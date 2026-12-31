@@ -10,6 +10,8 @@ import {
 } from '../../components/confirm-dialog/confirm-dialog.tsx';
 import { Logo } from '../../components/logo/logo.tsx';
 import { Scribble } from '../../components/scribble/scribble.tsx';
+import { pageTitle } from '../../shared/pages.ts';
+import { usePageTitle } from '../../shared/use-page-title.ts';
 import { useLanguages } from '../language/language.api.ts';
 import { CreatorStepper } from './creator-stepper.tsx';
 import styles from './creator.module.css';
@@ -47,6 +49,8 @@ const TITLE_LETTERS = [...TITLE].map((letter, index) => ({
  * @returns {JSX.Element} The creator page.
  */
 export function CreatorPage() {
+
+  usePageTitle(pageTitle('/create'));
 
   const languages = useLanguages();
   const { draft, restored, update: save, reset } = useChallengeDraft(
