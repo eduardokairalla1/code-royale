@@ -40,7 +40,8 @@ proxy on the same origin, which is how the published image is built.
 
 ```
 src/
-├── main.tsx, app.tsx    # routes: /, /game/:code, /create, /privacy, /about
+├── main.tsx, app.tsx    # routes: /, /game/:code, /challenges, /create,
+│                        # /privacy, /about
 ├── config.ts            # the env vars above
 ├── styles/              # design tokens
 ├── shared/              # http client, errors, storage, sketch helpers
@@ -50,6 +51,7 @@ src/
     ├── room/            # connection, lobby, invite
     ├── game/            # round, editor, results; lsp/ for autocomplete
     ├── notebook/        # a sheet to draw and write on during a round
+    ├── challenges/      # every challenge, and a page for each
     ├── creator/         # write a challenge, then send it to GitHub
     ├── privacy/         # what is kept about players, and forgetting it
     ├── about/           # who made the game, and how to reach him
@@ -85,6 +87,13 @@ once it starts. AI crawlers run no scripts, so without it they would read
 an empty page. A prerendered page must render without the browser:
 storage and `window` only in effects or behind a `try`. Rooms get
 `app.html`, the app with no page content.
+
+Each challenge has a page, `/challenges/<id>`, with what players see in a
+round: the statement and the examples, never the hidden tests. The
+backend sends them (`GET /api/challenges/<id>`), so a new challenge needs
+no frontend build. nginx serves every such url `challenge.html`, a head
+with no canonical link, and the page sets its title, description and
+canonical link once the challenge arrives.
 
 The room page switches screens (lobby, round, results) on each state the
 server sends. The editor's code is saved in the browser and synced to the
