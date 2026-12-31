@@ -43,6 +43,9 @@ export interface LogoProps {
  */
 export function Logo({ size = 'lg' }: LogoProps) {
 
+  // the big one is the home's heading; elsewhere the page has its own
+  const Name = size === 'lg' ? 'h1' : 'p';
+
   return (
     <div className={`${styles.logo} ${styles[size]}`}>
       <motion.img
@@ -58,7 +61,7 @@ export function Logo({ size = 'lg' }: LogoProps) {
         }}
         whileHover={CROWN_HOVER}
       />
-      <h1 className={styles.name} aria-label={WORDS.join(' ')}>
+      <Name className={styles.name} aria-label={WORDS.join(' ')}>
         {LETTERS.map((letters, wordIndex) => (
           <span key={wordIndex} className={styles.word} aria-hidden="true">
             {letters.map(({ letter, delay }, index) => (
@@ -79,7 +82,7 @@ export function Logo({ size = 'lg' }: LogoProps) {
             ))}
           </span>
         ))}
-      </h1>
+      </Name>
     </div>
   );
 }

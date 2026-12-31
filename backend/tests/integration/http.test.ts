@@ -1,5 +1,5 @@
 /**
- * Http api: rooms, languages, health and the error envelope.
+ * Http api: rooms, challenges, languages, health and the error envelope.
  */
 
 // --- IMPORTS ---
@@ -108,6 +108,62 @@ describe('rooms', () => {
   });
 });
 
+describe('challenges', () => {
+
+  it('lists every challenge without statement, tests or solution', async () => {
+    const server = await startServer();
+
+    const { status, body, headers } = await request(
+      server,
+      'GET',
+      '/api/challenges',
+    );
+
+    expect(status).toBe(200);
+    expect(headers['cache-control']).toBe('public, max-age=300');
+    expect(body.map((item: any) => item.id)).toEqual(['alpha', 'beta']);
+    expect(body[0]).toEqual({
+      id: 'alpha',
+      title: 'Sum alpha',
+      difficulty: 'easy',
+      author: 'ana-dev',
+    });
+  });
+
+  it('sends one challenge as players see it', async () => {
+    const server = await startServer();
+
+    const { status, body } = await request(
+      server,
+      'GET',
+      '/api/challenges/alpha',
+    );
+
+    expect(status).toBe(200);
+    expect(body.description).toBe('Read two integers and print their sum.');
+    expect(body.examples).toEqual([{ input: '2 5', output: '7' }]);
+    expect(body).not.toHaveProperty('tests');
+    expect(body).not.toHaveProperty('solution');
+    expect(JSON.stringify(body)).not.toContain('reference-solution');
+  });
+
+  it('answers 404 for an unknown challenge', async () => {
+    const server = await startServer();
+
+    const { status, body } = await request(
+      server,
+      'GET',
+      '/api/challenges/nope',
+    );
+
+    expect(status).toBe(404);
+    expect(body).toEqual({
+      error: 'challenge_not_found_error',
+      message: 'Challenge not found!',
+    });
+  });
+});
+
 describe('error envelope', () => {
 
   it('answers unknown routes with http_error', async () => {
@@ -138,7 +194,7 @@ describe('misc', () => {
   it('reports health', async () => {
     const server = await startServer();
 
-    expect(await request(server, 'GET', '/api/health')).toEqual({
+    expect(await request(server, 'GET', '/api/health')).toMatchObject({
       status: 200,
       body: { status: 'ok' },
     });

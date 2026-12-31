@@ -8,6 +8,8 @@ import { Logo } from '../../components/logo/logo.tsx';
 import { Paper } from '../../components/paper/paper.tsx';
 import { TextField } from '../../components/text-field/text-field.tsx';
 import { describeUnknownError } from '../../shared/errors.ts';
+import { pageTitle } from '../../shared/pages.ts';
+import { usePageTitle } from '../../shared/use-page-title.ts';
 import { createRoom } from '../room/room.api.ts';
 import { joinRoom } from '../room/room.api.ts';
 import { checkCode } from '../room/room.schemas.ts';
@@ -16,7 +18,9 @@ import { readPlayerName } from '../room/room.session.ts';
 import { savePlayerName } from '../room/room.session.ts';
 import { saveSession } from '../room/room.session.ts';
 import type { JoinResponse } from '../room/room.types.ts';
+import { Faq } from './faq.tsx';
 import styles from './home.module.css';
+import { ScrollHint } from './scroll-hint.tsx';
 import { motion } from 'motion/react';
 import type { FormEvent } from 'react';
 import { useState } from 'react';
@@ -44,6 +48,8 @@ type Pending = 'create' | 'join' | null;
  * @returns {JSX.Element} The home.
  */
 export function HomePage() {
+
+  usePageTitle(pageTitle('/'));
 
   const navigate = useNavigate();
 
@@ -216,10 +222,12 @@ export function HomePage() {
             See the code on GitHub
           </a>
           {' · '}
+          <Link to="/challenges">Challenges</Link>
+          {' · '}
           <Link to="/privacy">Privacy</Link>
         </p>
         <p>
-          Created by Eduardo Kairalla
+          Created by <Link to="/about">Eduardo Kairalla</Link>
           {AUTHOR_LINKS.map((link) => (
             <span key={link.href}>
               {' · '}
@@ -230,6 +238,10 @@ export function HomePage() {
           ))}
         </p>
       </motion.footer>
+
+      <Faq />
+
+      <ScrollHint target="faq-title" label="Questions" />
     </main>
   );
 }

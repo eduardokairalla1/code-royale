@@ -14,21 +14,25 @@ import styles from './problem.module.css';
  */
 export interface ProblemProps {
   challenge: Challenge;
+  // h1 where the challenge is the page itself, h2 inside a room
+  heading?: 'h1' | 'h2';
 }
 
 /**
  * Render the statement and examples of a challenge.
  *
- * @param {ProblemProps} props The challenge.
+ * @param {ProblemProps} props The challenge and its heading level.
  *
  * @returns {JSX.Element} The problem sheet.
  */
-export function Problem({ challenge }: ProblemProps) {
+export function Problem({ challenge, heading = 'h2' }: ProblemProps) {
+
+  const Heading = heading;
 
   return (
     <Paper className={styles.problem}>
       <div className={styles.heading}>
-        <h2 className={styles.title}>{challenge.title}</h2>
+        <Heading className={styles.title}>{challenge.title}</Heading>
         <span
           className={styles.difficulty}
           data-difficulty={challenge.difficulty}
