@@ -20,6 +20,13 @@ account. It was made by Eduardo Kairalla to play with friends in spare time.
 - The most tests passed wins; the fastest submission breaks ties. After the
   round, everyone can read everyone's code.
 
+## Challenges
+
+Every challenge can be read at https://coderoyale.app/challenges, from easy
+to hard: strings, math, arrays, parsing, graphs and dynamic programming.
+Each has its own page, https://coderoyale.app/challenges/<id>, with the
+statement and the public examples; the hidden tests stay on the server.
+
 ## Creating a challenge
 
 Anyone can write a new challenge at https://coderoyale.app/create: a title,
