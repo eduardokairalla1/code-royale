@@ -187,13 +187,31 @@ export function pageHtml(home: string, page: Page): string {
  */
 export function notFoundHtml(home: string): string {
 
-  const html = pageHtml(home, NOT_FOUND);
+  // and keep it out of the index
+  return replaceOnce(
+    shellHtml(home, NOT_FOUND),
+    /<\/title>/,
+    '</title>\n    <meta name="robots" content="noindex" />',
+  );
+}
 
-  // no url of its own: drop the links to one, and keep it out of the index
+/**
+ * The home's html for urls that share it, with no canonical link: each url
+ * is its own page, or none, and the app sets the link once it knows.
+ *
+ * @param {string} home The built index.html.
+ * @param {Page} page The shared head.
+ *
+ * @returns {string} The html.
+ */
+export function shellHtml(home: string, page: Page): string {
+
+  const html = pageHtml(home, page);
+
   return replaceOnce(
     html.replace(/\s*<meta property="og:url" content="[^"]*" \/>/, ''),
     /\s*<link rel="canonical" href="[^"]*" \/>/,
-    '\n    <meta name="robots" content="noindex" />',
+    '',
   );
 }
 
