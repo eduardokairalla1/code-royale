@@ -7,6 +7,7 @@ import photo from '../../assets/eduardo.jpg';
 import { Logo } from '../../components/logo/logo.tsx';
 import { Paper } from '../../components/paper/paper.tsx';
 import { SketchFrame } from '../../components/sketch-frame/sketch-frame.tsx';
+import { SITE_URL } from '../../shared/pages.ts';
 import { pageTitle } from '../../shared/pages.ts';
 import { usePageTitle } from '../../shared/use-page-title.ts';
 import styles from './about.module.css';
@@ -40,6 +41,29 @@ const PROJECTS = [
 ];
 
 // --- CODE ---
+/**
+ * Who made the game, as schema.org data: lets search engines and AI
+ * assistants tie the game, this page and the profiles to one person.
+ *
+ * @returns {string} The Person json.
+ */
+function personSchema(): string {
+
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Eduardo Kairalla',
+    url: `${SITE_URL}/about`,
+    image: `${SITE_URL}${photo}`,
+    jobTitle: 'Software Engineer',
+    nationality: 'Brazilian',
+    knowsAbout: ['Go', 'Python', 'DevOps', 'Networks', 'Open source'],
+    sameAs: CONTACTS
+      .map((contact) => contact.href)
+      .filter((href) => !href.startsWith('mailto:')),
+  });
+}
+
 /**
  * Render the about page.
  *
@@ -196,6 +220,12 @@ export function AboutPage() {
           </div>
         </Paper>
       </motion.main>
+
+      <script
+        type="application/ld+json"
+        // the data is ours, not the visitor's: nothing to inject
+        dangerouslySetInnerHTML={{ __html: personSchema() }}
+      />
     </div>
   );
 }
