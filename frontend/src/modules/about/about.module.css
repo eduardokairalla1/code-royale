@@ -151,6 +151,35 @@
   color: var(--ink-soft);
 }
 
+/* the name links to the code, with a pencilled note under it */
+.projects a {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s;
+}
+
+.projects a strong {
+  text-decoration: underline wavy var(--crown-dark);
+  text-underline-offset: 4px;
+}
+
+.projects .repo {
+  font-family: var(--font-hand);
+  font-size: 16px;
+}
+
+.projects a:hover {
+  transform: rotate(-2deg);
+}
+
+.projects a:hover strong,
+.projects a:hover .repo {
+  color: var(--gem);
+}
+
 .contact {
   display: flex;
   flex-direction: column;

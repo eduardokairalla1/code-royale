@@ -26,18 +26,25 @@ const CONTACTS = [
 ];
 
 // other projects, as name and one line
+// name, what it is and its code
 const PROJECTS = [
   [
     'Lectern',
     'ready-made infrastructure, with metrics and monitoring, to run your '
       + 'own AI in minutes',
+    'https://github.com/eduardokairalla1/lectern',
   ],
   [
     'Ecoa',
     'a peer-to-peer network of signed reviews, with its own protocol, '
       + 'built by a team of four that I led',
+    'https://github.com/eduardokairalla1/ecoa',
   ],
-  ['Netline', 'an IRC server in Go, still in the works'],
+  [
+    'Netline',
+    'an IRC server in Go, still in the works',
+    'https://github.com/eduardokairalla1/netline',
+  ],
 ];
 
 // --- CODE ---
@@ -183,9 +190,12 @@ export function AboutPage() {
             <section>
               <h2>Other things I build</h2>
               <ul className={styles.projects}>
-                {PROJECTS.map(([name, about]) => (
+                {PROJECTS.map(([name, about, code]) => (
                   <li key={name}>
-                    <strong>{name}</strong>
+                    <a href={code} target="_blank" rel="noreferrer">
+                      <strong>{name}</strong>
+                      <span className={styles.repo}>on GitHub ↗</span>
+                    </a>
                     <span>{about}</span>
                   </li>
                 ))}
