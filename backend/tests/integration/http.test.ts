@@ -129,6 +129,39 @@ describe('challenges', () => {
       author: 'ana-dev',
     });
   });
+
+  it('sends one challenge as players see it', async () => {
+    const server = await startServer();
+
+    const { status, body } = await request(
+      server,
+      'GET',
+      '/api/challenges/alpha',
+    );
+
+    expect(status).toBe(200);
+    expect(body.description).toBe('Read two integers and print their sum.');
+    expect(body.examples).toEqual([{ input: '2 5', output: '7' }]);
+    expect(body).not.toHaveProperty('tests');
+    expect(body).not.toHaveProperty('solution');
+    expect(JSON.stringify(body)).not.toContain('reference-solution');
+  });
+
+  it('answers 404 for an unknown challenge', async () => {
+    const server = await startServer();
+
+    const { status, body } = await request(
+      server,
+      'GET',
+      '/api/challenges/nope',
+    );
+
+    expect(status).toBe(404);
+    expect(body).toEqual({
+      error: 'challenge_not_found_error',
+      message: 'Challenge not found!',
+    });
+  });
 });
 
 describe('error envelope', () => {
