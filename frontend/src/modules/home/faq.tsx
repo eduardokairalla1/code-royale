@@ -8,6 +8,7 @@
 // --- IMPORTS ---
 import { Paper } from '../../components/paper/paper.tsx';
 import styles from './faq.module.css';
+import { Link } from 'react-router';
 
 // --- GLOBALS ---
 // NOTE: keep the facts true: the languages, the room size (the backend's
@@ -40,6 +41,7 @@ const QUESTIONS: Question[] = [
     answer: '100 challenges, from easy to hard: strings, math, arrays, '
       + 'parsing, graphs and dynamic programming. The host picks the '
       + 'difficulties, and anyone can write a new challenge for the game.',
+    link: { to: '/challenges', label: 'See every challenge →' },
   },
   {
     question: 'Is it good for practicing algorithms?',
@@ -61,6 +63,8 @@ const QUESTIONS: Question[] = [
 interface Question {
   question: string;
   answer: string;
+  // a page with more, shown under the answer
+  link?: { to: string; label: string };
 }
 
 /**
@@ -97,7 +101,17 @@ export function Faq() {
           {QUESTIONS.map((item) => (
             <div key={item.question} className={styles.item}>
               <dt>{item.question}</dt>
-              <dd>{item.answer}</dd>
+              <dd>
+                {item.answer}
+                {item.link && (
+                  <>
+                    {' '}
+                    <Link to={item.link.to} className={styles.more}>
+                      {item.link.label}
+                    </Link>
+                  </>
+                )}
+              </dd>
             </div>
           ))}
         </dl>

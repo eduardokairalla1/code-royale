@@ -223,6 +223,8 @@ export function HomePage() {
             See the code on GitHub
           </a>
           {' · '}
+          <Link to="/challenges">Challenges</Link>
+          {' · '}
           <Link to="/privacy">Privacy</Link>
         </p>
         <p>

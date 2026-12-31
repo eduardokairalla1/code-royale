@@ -49,6 +49,17 @@
   color: var(--ink-soft);
 }
 
+.more {
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: underline wavy var(--crown-dark);
+  text-underline-offset: 4px;
+}
+
+.more:hover {
+  color: var(--gem);
+}
+
 @media (max-width: 640px) {
   .list {
     grid-template-columns: minmax(0, 1fr);
