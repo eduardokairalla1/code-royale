@@ -1,0 +1,228 @@
+.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: var(--space-4) var(--space-5);
+}
+
+/* the small logo sits in one line, and takes the player home */
+.home {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home > * {
+  flex-direction: row;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4) var(--space-7);
+}
+
+.title {
+  align-self: center;
+  font-size: clamp(40px, 7vw, 60px);
+  line-height: 1;
+  text-align: center;
+  color: var(--crown);
+  -webkit-text-stroke: 2px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+}
+
+.main h2 {
+  font-size: 28px;
+}
+
+.main a {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.main a:hover {
+  color: var(--gem);
+}
+
+/* the photo, taped to the page like a polaroid */
+.hello {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.photo {
+  position: relative;
+  margin: var(--space-2) 0 0;
+  padding: 10px 10px 6px;
+  background: #fff;
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* two strips of tape over the top corners */
+.photo::before,
+.photo::after {
+  content: '';
+  position: absolute;
+  top: -12px;
+  width: 64px;
+  height: 22px;
+  background: rgba(255, 213, 74, 0.75);
+  border: 1px solid rgba(26, 26, 26, 0.15);
+}
+
+.photo::before {
+  left: -14px;
+  transform: rotate(-32deg);
+}
+
+.photo::after {
+  right: -14px;
+  transform: rotate(32deg);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.photo figcaption {
+  padding-top: 6px;
+  font-family: var(--font-hand);
+  font-size: 18px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.intro p {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.sections section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* the other projects, as dashed rows */
+.projects {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projects li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 2px dashed var(--ink-faint);
+}
+
+.projects span {
+  color: var(--ink-soft);
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.contact p {
+  font-family: var(--font-hand);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+/* each contact, as a small hand-drawn card */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  position: relative;
+  display: inline-block;
+  padding: 10px 22px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  transition: transform var(--duration-fast) var(--ease-bounce);
+}
+
+.links a span {
+  position: relative;
+  z-index: 1;
+}
+
+.links a:hover {
+  color: var(--ink);
+  transform: translate(-2px, -2px) rotate(-2deg);
+}
+
+@media (max-width: 600px) {
+  .hello {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .photo {
+    width: min(240px, 80%);
+  }
+
+  .intro {
+    text-align: center;
+  }
+
+  .projects li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a {
+    transition: none;
+  }
+
+  .links a:hover {
+    transform: none;
+  }
+}

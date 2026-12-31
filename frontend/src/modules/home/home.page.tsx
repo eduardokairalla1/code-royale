@@ -219,7 +219,7 @@ export function HomePage() {
           <Link to="/privacy">Privacy</Link>
         </p>
         <p>
-          Created by Eduardo Kairalla
+          Created by <Link to="/about">Eduardo Kairalla</Link>
           {AUTHOR_LINKS.map((link) => (
             <span key={link.href}>
               {' · '}
