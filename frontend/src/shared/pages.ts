@@ -53,6 +53,15 @@ export const PAGES: Page[] = [
   },
 ];
 
+// served for every challenge's url, until the page fetches the challenge
+// and fills in its own title, description and canonical link
+export const CHALLENGE_SHELL: Page = {
+  path: '/challenges/',
+  title: `Challenge · ${SITE_NAME}`,
+  description: 'A coding challenge from Code Royale, a free multiplayer '
+    + 'coding game: read it, then race your friends to solve it.',
+};
+
 // served for any url that is not a page; never indexed
 export const NOT_FOUND: Page = {
   path: '/404',
@@ -95,4 +104,18 @@ export function pageTitle(path: string): string {
  */
 export function roomTitle(code: string): string {
   return `Room ${code} · ${SITE_NAME}`;
+}
+
+/**
+ * The title of a challenge's page.
+ *
+ * @param {string} title The challenge's title.
+ * @param {string} difficulty How hard it is, as shown, e.g. "Easy".
+ *
+ * @returns {string} Its title.
+ */
+export function challengeTitle(title: string, difficulty: string): string {
+  const kind = `${difficulty.toLowerCase()} coding challenge`;
+
+  return `${title}: ${kind} · ${SITE_NAME}`;
 }

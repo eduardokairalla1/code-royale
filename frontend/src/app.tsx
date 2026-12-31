@@ -7,6 +7,7 @@ import { Button } from './components/button/button.tsx';
 import { Notice } from './components/notice/notice.tsx';
 import { Scribble } from './components/scribble/scribble.tsx';
 import { AboutPage } from './modules/about/about.page.tsx';
+import { ChallengePage } from './modules/challenges/challenge.page.tsx';
 import {
   ChallengesPage,
 } from './modules/challenges/challenges.page.tsx';
@@ -59,6 +60,7 @@ export function AppRoutes() {
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/challenges" element={<ChallengesPage />} />
+      <Route path="/challenges/:id" element={<ChallengePage />} />
       <Route
         path="/create"
         element={(

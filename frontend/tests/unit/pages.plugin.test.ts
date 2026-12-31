@@ -6,8 +6,10 @@
 // --- IMPORTS ---
 import { notFoundHtml } from '../../pages.plugin.ts';
 import { pageHtml } from '../../pages.plugin.ts';
+import { shellHtml } from '../../pages.plugin.ts';
 import { sitemap } from '../../pages.plugin.ts';
 import { withContent } from '../../pages.plugin.ts';
+import { CHALLENGE_SHELL } from '../../src/shared/pages.ts';
 import { NOT_FOUND } from '../../src/shared/pages.ts';
 import { PAGES } from '../../src/shared/pages.ts';
 import { pageTitle } from '../../src/shared/pages.ts';
@@ -101,6 +103,15 @@ describe('pages', () => {
     expect(html).toContain('<meta name="robots" content="noindex" />');
     expect(html).not.toContain('rel="canonical"');
     expect(html).not.toContain('property="og:url"');
+  });
+
+  it('leaves the canonical link of a shared shell to the app', () => {
+    const html = shellHtml(HOME, CHALLENGE_SHELL);
+
+    expect(html).toContain(`<title>${CHALLENGE_SHELL.title}</title>`);
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain('property="og:url"');
+    expect(html).not.toContain('name="robots"');
   });
 
   it('puts a page\'s rendered content inside the root', () => {
