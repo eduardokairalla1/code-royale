@@ -12,8 +12,9 @@ import { motion } from 'motion/react';
 import { Link } from 'react-router';
 
 // --- GLOBALS ---
-// NOTE: keep the facts true: the languages, the room size (the backend's
-//       MAX_PLAYERS_PER_ROOM) and the challenge count change over time
+// NOTE: keep the facts true: the languages and the room size (the
+//       backend's MAX_PLAYERS_PER_ROOM) change over time; the challenge
+//       count is left out, as challenges come and go
 const QUESTIONS: Question[] = [
   {
     question: 'What is Code Royale?',
@@ -39,7 +40,7 @@ const QUESTIONS: Question[] = [
   },
   {
     question: 'What are the challenges like?',
-    answer: '100 challenges, from easy to hard: strings, math, arrays, '
+    answer: 'Challenges from easy to hard: strings, math, arrays, '
       + 'parsing, graphs and dynamic programming. The host picks the '
       + 'difficulties, and anyone can write a new challenge for the game.',
     link: { to: '/challenges', label: 'See every challenge →' },
