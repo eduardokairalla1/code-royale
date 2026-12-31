@@ -1,5 +1,5 @@
 /**
- * Http api: rooms, languages, health and the error envelope.
+ * Http api: rooms, challenges, languages, health and the error envelope.
  */
 
 // --- IMPORTS ---
@@ -108,6 +108,29 @@ describe('rooms', () => {
   });
 });
 
+describe('challenges', () => {
+
+  it('lists every challenge without statement, tests or solution', async () => {
+    const server = await startServer();
+
+    const { status, body, headers } = await request(
+      server,
+      'GET',
+      '/api/challenges',
+    );
+
+    expect(status).toBe(200);
+    expect(headers['cache-control']).toBe('public, max-age=300');
+    expect(body.map((item: any) => item.id)).toEqual(['alpha', 'beta']);
+    expect(body[0]).toEqual({
+      id: 'alpha',
+      title: 'Sum alpha',
+      difficulty: 'easy',
+      author: 'ana-dev',
+    });
+  });
+});
+
 describe('error envelope', () => {
 
   it('answers unknown routes with http_error', async () => {
@@ -138,7 +161,7 @@ describe('misc', () => {
   it('reports health', async () => {
     const server = await startServer();
 
-    expect(await request(server, 'GET', '/api/health')).toEqual({
+    expect(await request(server, 'GET', '/api/health')).toMatchObject({
       status: 200,
       body: { status: 'ok' },
     });

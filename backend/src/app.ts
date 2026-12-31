@@ -4,6 +4,7 @@
 
 // --- IMPORTS ---
 import { config } from './config.js';
+import { challengeRoutes } from './modules/challenge/challenge.routes.js';
 import { ChallengeService } from './modules/challenge/challenge.service.js';
 import { creatorRoutes } from './modules/creator/creator.routes.js';
 import { CreatorService } from './modules/creator/creator.service.js';
@@ -224,6 +225,7 @@ export function buildApp(options: AppOptions = {}): FastifyInstance {
   app.register(async (api) => {
     api.register(systemRoutes);
     api.register(roomRoutes, { roomService });
+    api.register(challengeRoutes, { challengeService });
     api.register(languageRoutes, {
       languages: pickLanguages(enabledLanguages),
     });

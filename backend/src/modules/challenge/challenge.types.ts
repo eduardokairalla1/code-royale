@@ -61,3 +61,13 @@ export interface PublicChallenge {
   examples: ChallengeCase[];
   author: string | null;
 }
+
+/**
+ * A challenge in the public catalog: enough to list it and link to it.
+ */
+export interface ChallengeSummary {
+  id: string;
+  title: string;
+  difficulty: ChallengeDifficulty;
+  author: string | null;
+}
