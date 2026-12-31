@@ -209,8 +209,6 @@ export function HomePage() {
         </Link>
       </motion.div>
 
-      <Faq />
-
       <motion.footer
         className={styles.footer}
         initial={{ opacity: 0 }}
@@ -239,6 +237,8 @@ export function HomePage() {
           ))}
         </p>
       </motion.footer>
+
+      <Faq />
     </main>
   );
 }

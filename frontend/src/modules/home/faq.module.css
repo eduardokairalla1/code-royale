@@ -5,7 +5,7 @@
   gap: var(--space-4);
   width: 100%;
   max-width: 760px;
-  margin-top: var(--space-6);
+  margin-top: calc(var(--space-7) * 2);
 }
 
 .title {
@@ -64,6 +64,10 @@
 }
 
 @media (max-width: 640px) {
+  .faq {
+    margin-top: var(--space-7);
+  }
+
   .list {
     grid-template-columns: minmax(0, 1fr);
   }
