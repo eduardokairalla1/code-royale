@@ -9,7 +9,9 @@ import {
 } from '../../components/confirm-dialog/confirm-dialog.tsx';
 import { Logo } from '../../components/logo/logo.tsx';
 import { Paper } from '../../components/paper/paper.tsx';
+import { pageTitle } from '../../shared/pages.ts';
 import { clearAllStored } from '../../shared/storage.ts';
+import { usePageTitle } from '../../shared/use-page-title.ts';
 import { storedVisitorId } from '../../shared/visitor.ts';
 import styles from './privacy.module.css';
 import { motion } from 'motion/react';
@@ -42,6 +44,8 @@ const BROWSER_ITEMS = [
  * @returns {JSX.Element} The page.
  */
 export function PrivacyPage() {
+
+  usePageTitle(pageTitle('/privacy'));
 
   const [visitor, setVisitor] = useState(storedVisitorId);
   const [confirmForget, setConfirmForget] = useState(false);

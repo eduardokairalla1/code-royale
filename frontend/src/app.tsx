@@ -6,9 +6,16 @@
 import { Button } from './components/button/button.tsx';
 import { Notice } from './components/notice/notice.tsx';
 import { Scribble } from './components/scribble/scribble.tsx';
+import { AboutPage } from './modules/about/about.page.tsx';
+import { ChallengePage } from './modules/challenges/challenge.page.tsx';
+import {
+  ChallengesPage,
+} from './modules/challenges/challenges.page.tsx';
 import { HomePage } from './modules/home/home.page.tsx';
 import { PrivacyPage } from './modules/privacy/privacy.page.tsx';
 import { RoomPage } from './modules/room/room.page.tsx';
+import { NOT_FOUND } from './shared/pages.ts';
+import { usePageTitle } from './shared/use-page-title.ts';
 import { lazy } from 'react';
 import { Suspense } from 'react';
 import { BrowserRouter } from 'react-router';
@@ -33,21 +40,37 @@ export function App() {
 
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/game/:code" element={<RoomPage />} />
-        <Route path="/privacy" element={<PrivacyPage />} />
-        <Route
-          path="/create"
-          element={(
-            <Suspense fallback={<Scribble label="Sharpening the pencil..." />}>
-              <CreatorPage />
-            </Suspense>
-          )}
-        />
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
+  );
+}
+
+/**
+ * Render the page of the current url, under any router: the browser's, or
+ * the build's when it writes each page's html.
+ *
+ * @returns {JSX.Element} Every page, by path.
+ */
+export function AppRoutes() {
+
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/game/:code" element={<RoomPage />} />
+      <Route path="/privacy" element={<PrivacyPage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/challenges" element={<ChallengesPage />} />
+      <Route path="/challenges/:id" element={<ChallengePage />} />
+      <Route
+        path="/create"
+        element={(
+          <Suspense fallback={<Scribble label="Sharpening the pencil..." />}>
+            <CreatorPage />
+          </Suspense>
+        )}
+      />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
   );
 }
 
@@ -59,6 +82,8 @@ export function App() {
 function NotFoundPage() {
 
   const navigate = useNavigate();
+
+  usePageTitle(NOT_FOUND.title);
 
   return (
     <Notice
