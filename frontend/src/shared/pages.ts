@@ -12,6 +12,12 @@ export const SITE_URL = 'https://coderoyale.app';
 
 const SITE_NAME = 'Code Royale';
 
+// what link previews of challenges show
+const CHALLENGE_IMAGE = {
+  path: '/og-challenge.png',
+  alt: 'Can you solve it first? A coding challenge to race your friends on.',
+};
+
 // NOTE: the home's head is written by hand in index.html: keep its title
 //       in step with this one
 export const PAGES: Page[] = [
@@ -27,6 +33,7 @@ export const PAGES: Page[] = [
       + 'strings, math, arrays, graphs and dynamic programming. Read one, '
       + 'then race your friends to solve it.',
     prerender: true,
+    image: CHALLENGE_IMAGE,
   },
   {
     path: '/create',
@@ -55,11 +62,14 @@ export const PAGES: Page[] = [
 
 // served for every challenge's url, until the page fetches the challenge
 // and fills in its own title, description and canonical link
+// NOTE: link previews read this head, never the challenge's: they run no
+//       scripts
 export const CHALLENGE_SHELL: Page = {
   path: '/challenges/',
-  title: `Challenge · ${SITE_NAME}`,
-  description: 'A coding challenge from Code Royale, a free multiplayer '
-    + 'coding game: read it, then race your friends to solve it.',
+  title: `A coding challenge · ${SITE_NAME}`,
+  description: 'Can you solve it first? Read the challenge, then race your '
+    + 'friends on it: same clock, hidden tests. Free, no account.',
+  image: CHALLENGE_IMAGE,
 };
 
 // served for any url that is not a page; never indexed
