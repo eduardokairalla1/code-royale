@@ -17,7 +17,7 @@ RUN npm ci
 
 # typecheck and bundle into dist/
 COPY index.html tsconfig.json tsconfig.app.json tsconfig.node.json ./
-COPY vite.config.ts vitest.config.ts ./
+COPY vite.config.ts vitest.config.ts pages.plugin.ts ./
 COPY public ./public
 COPY src ./src
 RUN npm run build

@@ -3,6 +3,7 @@
  */
 
 // --- IMPORTS ---
+import { pagesPlugin } from './pages.plugin.ts';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
@@ -34,7 +35,7 @@ function vendor(...packages: string[]): RegExp {
 
 // build config
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), pagesPlugin()],
   build: {
     rolldownOptions: {
       output: {
