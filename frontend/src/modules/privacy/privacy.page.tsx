@@ -20,7 +20,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 
 // --- GLOBALS ---
-const UPDATED = 'December 17, 2026';
+const UPDATED = 'December 28, 2026';
 
 const CONTACT = 'eduardokairalla123@gmail.com';
 
@@ -141,6 +141,19 @@ export function PrivacyPage() {
                 number this browser made up.
               </p>
               <p>These metrics are kept for 12 months, then deleted.</p>
+            </section>
+
+            <section>
+              <h2>Page visits</h2>
+              <p>
+                Each page opened is counted: when, which page, the city and
+                country our network provider places the visit in, and what
+                sent you here, as a kind of site: a search engine, an AI
+                assistant, social media, another site, or none. Never that
+                site&apos;s address, your IP address or your browser. For
+                bots, the name they give themselves. These counts are kept
+                for 12 months, then deleted.
+              </p>
             </section>
 
             <section>
