@@ -12,6 +12,7 @@
 // --- IMPORTS ---
 import { CHALLENGE_SHELL } from './src/shared/pages.ts';
 import { NOT_FOUND } from './src/shared/pages.ts';
+import { ROOM_SHELL } from './src/shared/pages.ts';
 import { PAGES } from './src/shared/pages.ts';
 import { SITE_URL } from './src/shared/pages.ts';
 import type { Page } from './src/shared/pages.ts';
@@ -76,8 +77,9 @@ export function pagesPlugin(): Plugin {
         write(join(outDir, page.path, 'index.html'), html);
       }
 
-      // rooms: the app alone, never the home's content for a moment
-      write(join(outDir, 'app.html'), shell);
+      // rooms: the app alone, never the home's content for a moment, under
+      // a head that reads as an invite
+      write(join(outDir, 'app.html'), shellHtml(shell, ROOM_SHELL));
       write(join(outDir, 'challenge.html'), shellHtml(shell, CHALLENGE_SHELL));
       write(join(outDir, '404.html'), notFoundHtml(shell));
       write(join(outDir, 'sitemap.xml'), sitemap(PAGES));

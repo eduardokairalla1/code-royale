@@ -11,6 +11,7 @@ import { sitemap } from '../../pages.plugin.ts';
 import { withContent } from '../../pages.plugin.ts';
 import { CHALLENGE_SHELL } from '../../src/shared/pages.ts';
 import { NOT_FOUND } from '../../src/shared/pages.ts';
+import { ROOM_SHELL } from '../../src/shared/pages.ts';
 import { PAGES } from '../../src/shared/pages.ts';
 import { pageTitle } from '../../src/shared/pages.ts';
 import { readFileSync } from 'node:fs';
@@ -112,6 +113,16 @@ describe('pages', () => {
     expect(html).not.toContain('rel="canonical"');
     expect(html).not.toContain('property="og:url"');
     expect(html).not.toContain('name="robots"');
+  });
+
+  it('swaps the preview picture for a page that has its own', () => {
+    const html = shellHtml(HOME, ROOM_SHELL);
+
+    expect(html).toContain(
+      'property="og:image" content="https://coderoyale.app/og-room.png"',
+    );
+    expect(html).toContain('content="You\'re invited to a Code Royale room."');
+    expect(html).not.toContain('/og.png');
   });
 
   it('puts a page\'s rendered content inside the root', () => {

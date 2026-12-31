@@ -72,6 +72,19 @@ export const CHALLENGE_SHELL: Page = {
   image: CHALLENGE_IMAGE,
 };
 
+// served for every room's url: an invite link's preview
+export const ROOM_SHELL: Page = {
+  path: '/game/',
+  title: `You're invited to a room · ${SITE_NAME}`,
+  description: 'Open the link, pick a name and join the round: same coding '
+    + 'challenge, same clock, and the most hidden tests passed takes the '
+    + 'crown. Free, no account.',
+  image: {
+    path: '/og-room.png',
+    alt: "You're invited to a Code Royale room.",
+  },
+};
+
 // served for any url that is not a page; never indexed
 export const NOT_FOUND: Page = {
   path: '/404',
