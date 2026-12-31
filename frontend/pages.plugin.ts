@@ -115,7 +115,8 @@ async function serverRender(root: string, outDir: string): Promise<Render> {
 
 /**
  * Put a page's rendered content inside the html's root element, for the
- * app to replace once it starts.
+ * app to replace once it starts. Its noscript summary goes: the page
+ * itself is there now, and two headings would compete.
  *
  * @param {string} html The page's html.
  * @param {string} content The rendered content.
@@ -124,10 +125,16 @@ async function serverRender(root: string, outDir: string): Promise<Render> {
  */
 export function withContent(html: string, content: string): string {
 
-  return replaceOnce(
+  const rendered = replaceOnce(
     html,
     /<div id="root"><\/div>/,
     `<div id="root">${content}</div>`,
+  );
+
+  return replaceOnce(
+    rendered,
+    /<noscript>[\s\S]*?<\/noscript>/,
+    '<noscript><p>The game needs JavaScript to run.</p></noscript>',
   );
 }
 

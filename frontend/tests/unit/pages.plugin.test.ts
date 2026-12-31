@@ -110,6 +110,10 @@ describe('pages', () => {
       '<div id="root"><main>Hello $& friends</main></div>',
     );
     expect(html).not.toContain('<div id="root"></div>');
+    expect(html).toContain(
+      '<noscript><p>The game needs JavaScript to run.</p></noscript>',
+    );
+    expect(html).not.toContain('<noscript>\n');
   });
 
   it('lists every page in the sitemap', () => {
