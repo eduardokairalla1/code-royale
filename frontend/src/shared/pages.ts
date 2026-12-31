@@ -82,6 +82,8 @@ export interface Page {
   // render its content into the html at build time; left out for pages
   // that need the browser, like the creator and its editor
   prerender?: boolean;
+  // the picture link previews show, 1200 by 630; the home's when left out
+  image?: { path: string; alt: string };
 }
 
 /**

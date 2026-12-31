@@ -170,6 +170,17 @@ export function pageHtml(home: string, page: Page): string {
   html = replaceMeta(html, 'property="og:url"', url);
   html = replaceMeta(html, 'property="og:title"', title);
   html = replaceMeta(html, 'property="og:description"', description);
+
+  // the home's picture, unless the page has its own
+  if (page.image) {
+    html = replaceMeta(
+      html,
+      'property="og:image"',
+      `${SITE_URL}${page.image.path}`,
+    );
+    html = replaceMeta(html, 'property="og:image:alt"', escape(page.image.alt));
+  }
+
   html = replaceOnce(
     html,
     /<noscript>[\s\S]*?<\/noscript>/,
