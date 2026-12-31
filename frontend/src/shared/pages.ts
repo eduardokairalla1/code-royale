@@ -21,6 +21,14 @@ export const PAGES: Page[] = [
     prerender: true,
   },
   {
+    path: '/challenges',
+    title: `Coding challenges · ${SITE_NAME}`,
+    description: 'Every coding challenge in Code Royale, from easy to hard: '
+      + 'strings, math, arrays, graphs and dynamic programming. Read one, '
+      + 'then race your friends to solve it.',
+    prerender: true,
+  },
+  {
     path: '/create',
     title: `Create a challenge · ${SITE_NAME}`,
     description: 'Write a coding challenge for Code Royale: a statement, '
