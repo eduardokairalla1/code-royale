@@ -110,6 +110,20 @@ export class ChallengeService {
   }
 
   /**
+   * Every challenge, easiest first, then by title.
+   *
+   * @returns {Challenge[]} The challenges.
+   */
+  list(): Challenge[] {
+
+    return [...this.challenges].sort((a, b) => {
+      return CHALLENGE_DIFFICULTIES.indexOf(a.difficulty)
+        - CHALLENGE_DIFFICULTIES.indexOf(b.difficulty)
+        || a.title.localeCompare(b.title, 'en');
+    });
+  }
+
+  /**
    * How many challenges there are.
    *
    * @returns {number} The number of challenges.
