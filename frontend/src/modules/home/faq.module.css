@@ -17,7 +17,7 @@
   transform: rotate(-1.5deg);
 }
 
-.faq > :nth-child(2) {
+.sheet {
   width: 100%;
 }
 
@@ -50,14 +50,17 @@
 }
 
 .more {
+  display: inline-block;
   color: var(--ink);
   white-space: nowrap;
+  transition: transform 0.15s, color 0.15s;
   text-decoration: underline wavy var(--crown-dark);
   text-underline-offset: 4px;
 }
 
 .more:hover {
   color: var(--gem);
+  transform: translateX(3px);
 }
 
 @media (max-width: 640px) {

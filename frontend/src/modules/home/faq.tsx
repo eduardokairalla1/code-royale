@@ -8,6 +8,7 @@
 // --- IMPORTS ---
 import { Paper } from '../../components/paper/paper.tsx';
 import styles from './faq.module.css';
+import { motion } from 'motion/react';
 import { Link } from 'react-router';
 
 // --- GLOBALS ---
@@ -56,6 +57,36 @@ const QUESTIONS: Question[] = [
   },
 ];
 
+// plays once, when the section scrolls into view
+const VIEWPORT = { once: true, amount: 0.2 } as const;
+
+// the sheet comes in, then its answers, one after the other
+const SHEET = {
+  hidden: { opacity: 0, y: 40, rotate: 1.5 },
+  shown: {
+    opacity: 1,
+    y: 0,
+    rotate: 0,
+    transition: {
+      type: 'spring',
+      stiffness: 200,
+      damping: 20,
+      delay: 0.1,
+      delayChildren: 0.25,
+      staggerChildren: 0.06,
+    },
+  },
+} as const;
+
+const ANSWER = {
+  hidden: { opacity: 0, y: 14 },
+  shown: {
+    opacity: 1,
+    y: 0,
+    transition: { type: 'spring', stiffness: 260, damping: 22 },
+  },
+} as const;
+
 // --- CODE ---
 /**
  * One question and its answer.
@@ -94,28 +125,49 @@ export function Faq() {
 
   return (
     <section className={styles.faq} aria-labelledby="faq-title">
-      <h2 id="faq-title" className={styles.title}>Questions?</h2>
+      <motion.h2
+        id="faq-title"
+        className={styles.title}
+        initial={{ opacity: 0, scale: 0.6, rotate: -8 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: -1.5 }}
+        viewport={VIEWPORT}
+        transition={{ type: 'spring', stiffness: 320, damping: 14 }}
+      >
+        Questions?
+      </motion.h2>
 
-      <Paper>
-        <dl className={styles.list}>
-          {QUESTIONS.map((item) => (
-            <div key={item.question} className={styles.item}>
-              <dt>{item.question}</dt>
-              <dd>
-                {item.answer}
-                {item.link && (
-                  <>
-                    {' '}
-                    <Link to={item.link.to} className={styles.more}>
-                      {item.link.label}
-                    </Link>
-                  </>
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Paper>
+      <motion.div
+        className={styles.sheet}
+        variants={SHEET}
+        initial="hidden"
+        whileInView="shown"
+        viewport={VIEWPORT}
+      >
+        <Paper>
+          <dl className={styles.list}>
+            {QUESTIONS.map((item) => (
+              <motion.div
+                key={item.question}
+                className={styles.item}
+                variants={ANSWER}
+              >
+                <dt>{item.question}</dt>
+                <dd>
+                  {item.answer}
+                  {item.link && (
+                    <>
+                      {' '}
+                      <Link to={item.link.to} className={styles.more}>
+                        {item.link.label}
+                      </Link>
+                    </>
+                  )}
+                </dd>
+              </motion.div>
+            ))}
+          </dl>
+        </Paper>
+      </motion.div>
 
       <script
         type="application/ld+json"
